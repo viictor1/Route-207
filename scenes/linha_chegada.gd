@@ -4,6 +4,7 @@ extends Area2D
 @export var label_tempo: Label
 @export var label_melhor: Label
 @export var checkpoints: Array[Area2D]
+@export var total_voltas: int = 3
 
 var voltas: int = 0
 var tempo_volta: float = 0.0
@@ -14,6 +15,7 @@ var proximo_checkpoint: int = 0
 func _ready():
 	for i in checkpoints.size():
 		checkpoints[i].body_entered.connect(_on_checkpoint.bind(i))
+	atualizar_label_volta()
 
 
 func _process(delta: float):
@@ -40,8 +42,12 @@ func _on_body_entered(body: Node2D):
 
 	tempo_volta = 0.0
 	voltas += 1
-	label_volta.text = "V: " + str(voltas)
+	atualizar_label_volta()
 	proximo_checkpoint = 0
+
+
+func atualizar_label_volta():
+	label_volta.text = "V: %d / %d" % [voltas, total_voltas]
 
 
 func formatar(tempo: float) -> String:

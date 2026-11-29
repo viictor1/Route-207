@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://eogo123encom" path="res://scenes/car/car.tscn" id="2_kshyt"]
 [ext_resource type="Script" uid="uid://c5vo37s52v7ph" path="res://scenes/car/car_camera.gd" id="4_d6jxx"]
 [ext_resource type="Script" uid="uid://d1w6msng0622f" path="res://scenes/linha_chegada.gd" id="5_860sr"]
-[ext_resource type="FontFile" uid="uid://hxxpo6s6ogxh" path="res://assets/sprites/hud/hud_font.png" id="6_ax6or"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="7_hud"]
 [ext_resource type="PackedScene" uid="uid://b7p4s3fam2x1k" path="res://scenes/pause_menu.tscn" id="6_ebj57"]
 [ext_resource type="Script" uid="uid://cpjls6rtjwn18" path="res://scripts/oil.gd" id="7_kshyt"]
 [ext_resource type="Texture2D" uid="uid://dk1arl68yemjc" path="res://assets/sprites/obstaculos/obstacle_oil.png" id="8_rgetc"]
@@ -67,35 +67,15 @@ polygon = PackedVector2Array(-1982, 734, 984, 736, 1159, 707, 1329, 659, 1459, 5
 [node name="LinhaChegada" type="Area2D" parent="." unique_id=1697332815 node_paths=PackedStringArray("label_volta", "label_tempo", "label_melhor", "checkpoints")]
 position = Vector2(-501, 625)
 script = ExtResource("5_860sr")
-label_volta = NodePath("../HUD/LabelVolta")
-label_tempo = NodePath("../HUD/LabelTempo")
-label_melhor = NodePath("../HUD/LabelMelhorTempo")
+label_volta = NodePath("../HUD/CantoDireito/LinhaVolta/LabelVolta")
+label_tempo = NodePath("../HUD/CantoDireito/LinhaTempo/LabelTempo")
+label_melhor = NodePath("../HUD/CantoDireito/LinhaMelhor/LabelMelhorTempo")
 checkpoints = [NodePath("../CheckpointDireita"), NodePath("../CheckpointCima"), NodePath("../CheckpointEsquerda")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LinhaChegada" unique_id=1878414681]
 shape = SubResource("RectangleShape2D_tefeu")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=2000399033]
-
-[node name="LabelVolta" type="Label" parent="HUD" unique_id=1849013945]
-offset_right = 40.0
-offset_bottom = 23.0
-theme_override_fonts/font = ExtResource("6_ax6or")
-text = "V: 0"
-
-[node name="LabelTempo" type="Label" parent="HUD" unique_id=960060216]
-offset_top = 30.0
-offset_right = 58.0
-offset_bottom = 53.0
-theme_override_fonts/font = ExtResource("6_ax6or")
-text = "A: 00:00.000"
-
-[node name="LabelMelhorTempo" type="Label" parent="HUD" unique_id=104255168]
-offset_top = 60.0
-offset_right = 195.0
-offset_bottom = 83.0
-theme_override_fonts/font = ExtResource("6_ax6or")
-text = "MV: 00:00.000"
+[node name="HUD" parent="." unique_id=2000399033 instance=ExtResource("7_hud")]
 
 [node name="PauseMenu" parent="." unique_id=1573688476 instance=ExtResource("6_ebj57")]
 
