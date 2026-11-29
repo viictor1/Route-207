@@ -4,6 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://cx16uwiq8vub5" path="res://assets/sprites/hud/icon_flag.png" id="2_flag"]
 [ext_resource type="Texture2D" uid="uid://grwvqq6ttidt" path="res://assets/sprites/hud/icon_stopwatch.png" id="3_stopwatch"]
 [ext_resource type="Texture2D" uid="uid://ckkp5t83mt528" path="res://assets/sprites/hud/icon_trophy.png" id="4_trophy"]
+[ext_resource type="Texture2D" uid="uid://j47vnvi6ujkk" path="res://assets/sprites/hud/minimapa/minimap_frame.png" id="5_frame"]
+[ext_resource type="Texture2D" uid="uid://db73reqo63p07" path="res://assets/sprites/hud/minimapa/minimap_track.png" id="6_track"]
+[ext_resource type="Texture2D" uid="uid://b00pt662inogg" path="res://assets/sprites/hud/minimapa/minimap_dot.png" id="7_dot"]
+[ext_resource type="Script" path="res://scripts/minimapa.gd" id="8_minimapa"]
 
 [node name="HUD" type="CanvasLayer"]
 
@@ -74,3 +78,45 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 text = "MV: 00:00.000"
 vertical_alignment = 1
+
+[node name="Minimapa" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -196.0
+offset_right = 292.0
+offset_bottom = -16.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("8_minimapa")
+
+[node name="Moldura" type="TextureRect" parent="Minimapa"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 276.0
+offset_bottom = 180.0
+texture = ExtResource("5_frame")
+expand_mode = 1
+
+[node name="Pista" type="TextureRect" parent="Minimapa"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 60.0
+offset_top = 42.0
+offset_right = 216.0
+offset_bottom = 138.0
+texture = ExtResource("6_track")
+expand_mode = 1
+
+[node name="Ponto" type="TextureRect" parent="Minimapa"]
+self_modulate = Color(1, 0.15, 0.15, 1)
+texture_filter = 1
+layout_mode = 0
+offset_left = 132.0
+offset_top = 84.0
+offset_right = 144.0
+offset_bottom = 96.0
+texture = ExtResource("7_dot")
+expand_mode = 1
