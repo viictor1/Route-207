@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dylg02wr4wfs8" path="res://scenes/track_select.gd" id="1_track"]
 [ext_resource type="Texture2D" uid="uid://c6xh0wiewc8lu" path="res://assets/sprites/menu/fundo.png" id="2_wkigi"]
+[ext_resource type="Texture2D" uid="uid://cnxisf2s7kd17" path="res://assets/sprites/menu/utfpr_logo.png" id="3_6tua7"]
 [ext_resource type="Texture2D" uid="uid://cst1rbqasr13b" path="res://assets/sprites/menu/botao.png" id="3_53twu"]
 [ext_resource type="Texture2D" uid="uid://csv7lrvl2rwea" path="res://assets/sprites/menu/botao SELECIONADO.png" id="4_6tua7"]
 
@@ -48,6 +49,11 @@ layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 720.0
 texture = ExtResource("2_wkigi")
+
+[node name="UtfprLogo" type="Sprite2D" parent="TextureRect" unique_id=367486633]
+position = Vector2(105.00004, 679.00006)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_6tua7")
 
 [node name="Center" type="CenterContainer" parent="." unique_id=716754378]
 layout_mode = 1
