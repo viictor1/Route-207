@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://dednth31qmox7" path="res://scripts/ramp.gd" id="9_d6jxx"]
 [ext_resource type="Texture2D" uid="uid://bp0h6gm8mmvxf" path="res://assets/sprites/obstaculos/obstacle_ramp.png" id="10_860sr"]
 [ext_resource type="PackedScene" uid="uid://cj54rndp0lgqw" path="res://scenes/musica.tscn" id="20_musica"]
+[ext_resource type="PackedScene" path="res://scenes/rival.tscn" id="7_rival"]
+[ext_resource type="Script" path="res://scripts/race_manager.gd" id="8_race"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tefeu"]
 size = Vector2(30, 240)
@@ -30,6 +32,13 @@ size = Vector2(30, 300)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cp_esq"]
 size = Vector2(300, 30)
+
+[sub_resource type="Curve2D" id="Curve2D_caminho"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -501, 625, 0, 0, 0, 0, 0, 618, 0, 0, 0, 0, 600, 618, 0, 0, 0, 0, 1100, 600, 0, 0, 0, 0, 1352, 504, 0, 0, 0, 0, 1484, 407, 0, 0, 0, 0, 1614, 255, 0, 0, 0, 0, 1748, 37, 0, 0, 0, 0, 1810, -141, 0, 0, 0, 0, 1797, -420, 0, 0, 0, 0, 1753, -555, 0, 0, 0, 0, 1691, -676, 0, 0, 0, 0, 1611, -786, 0, 0, 0, 0, 1525, -868, 0, 0, 0, 0, 1409, -952, 0, 0, 0, 0, 1284, -1038, 0, 0, 0, 0, 1000, -1180, 0, 0, 0, 0, 700, -1300, 0, 0, 0, 0, 400, -1420, 0, 0, 0, 0, 128, -1519, 0, 0, 0, 0, -66, -1577, 0, 0, 0, 0, -297, -1624, 0, 0, 0, 0, -611, -1636, 0, 0, 0, 0, -996, -1569, 0, 0, 0, 0, -1400, -1450, 0, 0, 0, 0, -1749, -1265, 0, 0, 0, 0, -2050, -1100, 0, 0, 0, 0, -2293, -1035, 0, 0, 0, 0, -2525, -883, 0, 0, 0, 0, -2702, -673, 0, 0, 0, 0, -2790, -480, 0, 0, 0, 0, -2819, -266, 0, 0, 0, 0, -2806, -91, 0, 0, 0, 0, -2751, 87, 0, 0, 0, 0, -2669, 227, 0, 0, 0, 0, -2561, 343, 0, 0, 0, 0, -2410, 464, 0, 0, 0, 0, -2246, 562, 0, 0, 0, 0, -2000, 610, 0, 0, 0, 0, -1500, 618, 0, 0, 0, 0, -1000, 618, 0, 0, 0, 0, -501, 625)
+}
+point_count = 42
+bake_interval = 40.0
 
 [node name="Main" type="Node2D" unique_id=2093617782]
 
@@ -106,6 +115,14 @@ texture = ExtResource("10_860sr")
 shape = SubResource("RectangleShape2D_fo0t4")
 
 [node name="Musica" parent="." unique_id=1440392781 instance=ExtResource("20_musica")]
+
+[node name="CaminhoRivais" type="Path2D" parent="."]
+curve = SubResource("Curve2D_caminho")
+
+[node name="RaceManager" type="Node2D" parent="."]
+script = ExtResource("8_race")
+cena_rival = ExtResource("7_rival")
+quantidade_rivais = 3
 
 [node name="CheckpointDireita" type="Area2D" parent="." unique_id=238602297]
 position = Vector2(1810, -150)

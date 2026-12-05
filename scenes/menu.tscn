@@ -109,8 +109,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_vjb58")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_mhnvy")
 theme_override_styles/hover = SubResource("StyleBoxTexture_mhnvy")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_disabled")
-disabled = true
-text = "Corrida (em breve)"
+text = "Corrida"
 
 [node name="QuitButton" type="Button" parent="Center/MenuBox" unique_id=1238912042]
 custom_minimum_size = Vector2(280, 56)
