@@ -111,7 +111,7 @@ texture = ExtResource("6_track")
 expand_mode = 1
 
 [node name="Ponto" type="TextureRect" parent="Minimapa"]
-self_modulate = Color(1, 0.15, 0.15, 1)
+self_modulate = Color(0.2, 0.5, 1, 1)
 texture_filter = 1
 layout_mode = 0
 offset_left = 132.0
@@ -120,3 +120,16 @@ offset_right = 144.0
 offset_bottom = 96.0
 texture = ExtResource("7_dot")
 expand_mode = 1
+
+[node name="LabelPosicao" type="Label" parent="."]
+offset_left = 520.0
+offset_top = 16.0
+offset_right = 760.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "P: 1/4"
+horizontal_alignment = 1
+vertical_alignment = 1
