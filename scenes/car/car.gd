@@ -24,6 +24,7 @@ const MULT_AREIA: float = 0.42
 
 var imagem_mascara: Image
 var tamanho_mascara: Vector2
+var pode_andar: bool = false
 
 
 func _ready():
@@ -50,6 +51,8 @@ func aplica_rampa(duracao: float = 0.75, impulso: float = 140.0):
 
 
 func _physics_process(delta: float):
+	if not pode_andar:
+		return
 	if modelo.tempo_no_ar > 0.0:
 		var progresso := 1.0 - (modelo.tempo_no_ar / maxf(modelo.duracao_salto, 0.01))
 		sprite.scale = Vector2.ONE * (1.0 + 0.42 * sin(progresso * PI))
