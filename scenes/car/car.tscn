@@ -5,10 +5,6 @@
 [ext_resource type="Script" uid="uid://d2ndig7sl0vsr" path="res://scripts/car_model.gd" id="3_model"]
 [ext_resource type="AudioStream" uid="uid://cnrdwldtv5ef2" path="res://assets/sounds/motor.ogg" id="4_x7uf8"]
 
-[sub_resource type="Resource" id="CarModel_default"]
-resource_local_to_scene = true
-script = ExtResource("3_model")
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(78, 34)
 
@@ -17,7 +13,6 @@ z_index = 5
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_car")
-model = SubResource("CarModel_default")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=198961405]
 texture = ExtResource("2_carro")
