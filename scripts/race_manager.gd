@@ -34,6 +34,10 @@ func _carregar_caminho() -> void:
 	if caminho == null or caminho.curve == null:
 		return
 	var pontos := caminho.curve.get_baked_points()
+	# A curva e fechada repetindo o primeiro ponto; remove a copia para o
+	# indice nao voltar para o mesmo lugar no inicio da volta.
+	if pontos.size() > 2 and pontos[0].distance_to(pontos[pontos.size() - 1]) < 1.0:
+		pontos.remove_at(pontos.size() - 1)
 	if pontos.size() < 2:
 		return
 	var globais := PackedVector2Array()
@@ -64,7 +68,7 @@ func _criar_rivais() -> void:
 		var ai := rival.get_node_or_null("AIController") as AIController
 		if ai != null:
 			ai.waypoints = waypoints
-			ai.linha_offset = [-70.0, 0.0, 70.0][i % 3]
+			ai.linha_offset = [-45.0, 0.0, 45.0][i % 3]
 		pista.add_child(rival)
 		rival.aplicar_cor(cores[i % cores.size()])
 		_rivais.append(rival)
