@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://eogo123encom"]
 
 [ext_resource type="Script" uid="uid://d2u1vurn70qsd" path="res://scenes/car/car.gd" id="1_car"]
-[ext_resource type="Texture2D" uid="uid://dgc4pg7oveh3n" path="res://assets/sprites/carro.png" id="2_carro"]
+[ext_resource type="Texture2D" uid="uid://dknrxxlimqogh" path="res://assets/sprites/carros/carro_ciano.png" id="2_carro"]
 [ext_resource type="Script" uid="uid://d2ndig7sl0vsr" path="res://scripts/car_model.gd" id="3_model"]
 [ext_resource type="AudioStream" uid="uid://cnrdwldtv5ef2" path="res://assets/sounds/motor.ogg" id="4_x7uf8"]
 

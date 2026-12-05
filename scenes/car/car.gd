@@ -32,6 +32,7 @@ func _ready():
 		modelo = CarModel.new()
 	rotation = modelo.angulo
 	sprite.rotation = deg_to_rad(rotacao_inicial_sprite)
+	aplicar_cor(GameState.cor_jogador)
 
 	if mapa_sprite == null:
 		mapa_sprite = get_parent().get_node_or_null("MapaEua") as Sprite2D
@@ -47,6 +48,10 @@ func aplica_oleo(duracao: float = 1.3):
 
 func aplica_rampa(duracao: float = 0.75, impulso: float = 140.0):
 	modelo.aplicar_rampa(duracao, impulso)
+
+
+func aplicar_cor(indice: int) -> void:
+	sprite.texture = CoresCarro.textura(indice)
 
 
 func _physics_process(delta: float):

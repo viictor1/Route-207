@@ -3,6 +3,7 @@ extends Control
 const MAIN_MENU_SCENE := "res://scenes/menu.tscn"
 const TRACK_1_SCENE := "res://scenes/main.tscn"
 const TRACK_2_SCENE := "res://scenes/pista_2.tscn"
+const COLOR_SELECT_SCENE := "res://scenes/selecao_cor.tscn"
 
 @onready var _track_1_button: Button = $Center/MenuBox/Track1Button
 @onready var _track_2_button: Button = $Center/MenuBox/Track2Button
@@ -29,12 +30,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_track_1_pressed() -> void:
-	get_tree().change_scene_to_file(TRACK_1_SCENE)
+	GameState.cena_pista = TRACK_1_SCENE
+	get_tree().change_scene_to_file(COLOR_SELECT_SCENE)
 
 
 func _on_track_2_pressed() -> void:
 	if ResourceLoader.exists(TRACK_2_SCENE):
-		get_tree().change_scene_to_file(TRACK_2_SCENE)
+		GameState.cena_pista = TRACK_2_SCENE
+		get_tree().change_scene_to_file(COLOR_SELECT_SCENE)
 
 
 func _on_back_pressed() -> void:

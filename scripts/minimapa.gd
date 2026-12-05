@@ -10,6 +10,10 @@ extends Control
 var carro: Node2D
 
 
+func _ready() -> void:
+	ponto.self_modulate = CoresCarro.cor(GameState.cor_jogador)
+
+
 func _process(_delta: float):
 	if carro == null:
 		carro = get_tree().get_first_node_in_group("player")
