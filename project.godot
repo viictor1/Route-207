@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="route207"
-run/main_scene="uid://c8m3n7x2p5laq"
+run/main_scene="res://scenes/splash.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
