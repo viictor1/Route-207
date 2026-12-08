@@ -131,6 +131,17 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_ufwb2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_70i5f")
 text = "Pista 2 - Inglaterra"
 
+[node name="Track4Button" type="Button" parent="Center/MenuBox/TrackGrid" unique_id=443934656]
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
+theme_override_colors/font_disabled_color = Color(0.4, 0.427451, 0.478431, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_13sgg")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ufwb2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_70i5f")
+text = "Pista 3 - Brasil"
+
 [node name="BackButton" type="Button" parent="Center/MenuBox" unique_id=218056786]
 custom_minimum_size = Vector2(280, 56)
 layout_mode = 2
