@@ -14,7 +14,8 @@ var proximo_checkpoint: int = 0
 
 func _ready():
 	for i in checkpoints.size():
-		checkpoints[i].body_entered.connect(_on_checkpoint.bind(i))
+		if checkpoints[i] != null:
+			checkpoints[i].body_entered.connect(_on_checkpoint.bind(i))
 	atualizar_label_volta()
 
 
