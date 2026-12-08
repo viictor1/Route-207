@@ -2,13 +2,13 @@ class_name CarModel
 extends Resource
 
 @export_group("Velocidade e Aceleracao")
-@export var velocidade_maxima: float = 750.0
+@export var velocidade_maxima: float = 950.0
 @export var velocidade_maxima_re: float = 200.0
-@export var aceleracao: float = 500.0
+@export var aceleracao: float = 600.0
 @export var forca_freio_mao: float = 500.0
 @export var desaceleracao_inercia: float = 90.0
 @export var arrasto: float = 0.35
-@export var desaceleracao_fora_pista: float = 950.0
+@export var desaceleracao_fora_pista: float = 1250.0
 
 @export_group("Direcao")
 @export var taxa_curva_maxima: float = 4.0
