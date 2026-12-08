@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://cq12nvocf1mub" path="res://assets/sprites/mapa2_inglaterra/minimap_track_pista2.png" id="9_minimap"]
 [ext_resource type="Script" uid="uid://dednth31qmox7" path="res://scripts/ramp.gd" id="10_t6xvo"]
 [ext_resource type="Texture2D" uid="uid://bp0h6gm8mmvxf" path="res://assets/sprites/obstaculos/obstacle_ramp.png" id="11_n28yq"]
+[ext_resource type="Script" uid="uid://cpjls6rtjwn18" path="res://scripts/oil.gd" id="12_yv3ed"]
+[ext_resource type="Texture2D" uid="uid://dk1arl68yemjc" path="res://assets/sprites/obstaculos/obstacle_oil.png" id="13_jgsf6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_41eok"]
 size = Vector2(55, 269)
@@ -20,6 +22,10 @@ size = Vector2(31.629883, 502.4973)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yv3ed"]
 size = Vector2(50, 24)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sxpwx"]
+radius = 9.0
+height = 24.0
 
 [node name="PistaInglaterra" type="Node2D" unique_id=1379931975]
 
@@ -188,6 +194,61 @@ rotation = 3.1415927
 [node name="RespawnRioInferior" type="Marker2D" parent="." unique_id=1894512002 groups=["respawn_rio"]]
 position = Vector2(4850, 1926)
 rotation = 0.4253
+
+[node name="Oleo" type="Area2D" parent="." unique_id=1116910535]
+position = Vector2(-6470, -1522)
+scale = Vector2(2, 2)
+script = ExtResource("12_yv3ed")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Oleo" unique_id=567866814]
+texture = ExtResource("13_jgsf6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Oleo" unique_id=1407558091]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_sxpwx")
+
+[node name="Oleo2" type="Area2D" parent="." unique_id=1813777150]
+position = Vector2(-5757.0005, 1152)
+rotation = -3.1101768
+scale = Vector2(2, 2)
+script = ExtResource("12_yv3ed")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Oleo2" unique_id=349874134]
+texture = ExtResource("13_jgsf6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Oleo2" unique_id=677088432]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_sxpwx")
+
+[node name="Oleo3" type="Area2D" parent="." unique_id=1055153389]
+position = Vector2(557, 503.99997)
+rotation = -2.0525072
+scale = Vector2(2, 2)
+script = ExtResource("12_yv3ed")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Oleo3" unique_id=1576312755]
+texture = ExtResource("13_jgsf6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Oleo3" unique_id=1771581669]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_sxpwx")
+
+[node name="Oleo4" type="Area2D" parent="." unique_id=1652708236]
+position = Vector2(7468, 1235)
+rotation = -0.9320058
+scale = Vector2(2, 2)
+script = ExtResource("12_yv3ed")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Oleo4" unique_id=1663465273]
+texture = ExtResource("13_jgsf6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Oleo4" unique_id=338218333]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_sxpwx")
 
 [connection signal="body_entered" from="LinhaChegada" to="LinhaChegada" method="_on_body_entered"]
 
