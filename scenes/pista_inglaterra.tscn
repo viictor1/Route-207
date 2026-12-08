@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://bp0h6gm8mmvxf" path="res://assets/sprites/obstaculos/obstacle_ramp.png" id="11_n28yq"]
 [ext_resource type="Script" uid="uid://cpjls6rtjwn18" path="res://scripts/oil.gd" id="12_yv3ed"]
 [ext_resource type="Texture2D" uid="uid://dk1arl68yemjc" path="res://assets/sprites/obstaculos/obstacle_oil.png" id="13_jgsf6"]
+[ext_resource type="Texture2D" uid="uid://bp5t4t5rr23u" path="res://assets/sprites/obstaculos/prop_dangerSign.png" id="14_jgsf6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_41eok"]
 size = Vector2(55, 269)
@@ -249,6 +250,16 @@ texture = ExtResource("13_jgsf6")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Oleo4" unique_id=338218333]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_sxpwx")
+
+[node name="PropDangerSign" type="Sprite2D" parent="." unique_id=610939519]
+position = Vector2(5431, -1814.0001)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("14_jgsf6")
+
+[node name="PropDangerSign2" type="Sprite2D" parent="." unique_id=14974891]
+position = Vector2(4235.0005, 1376.0001)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("14_jgsf6")
 
 [connection signal="body_entered" from="LinhaChegada" to="LinhaChegada" method="_on_body_entered"]
 
