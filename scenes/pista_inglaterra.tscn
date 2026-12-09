@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://c5vo37s52v7ph" path="res://scenes/car/car_camera.gd" id="5_camera"]
 [ext_resource type="Script" uid="uid://d1w6msng0622f" path="res://scenes/linha_chegada.gd" id="6_linha"]
 [ext_resource type="PackedScene" uid="uid://cj54rndp0lgqw" path="res://scenes/musica.tscn" id="7_4ewx0"]
+[ext_resource type="AudioStream" uid="uid://bgk7fdwx7ucfc" path="res://assets/sounds/musica_inglaterra.ogg" id="15_musica"]
 [ext_resource type="PackedScene" uid="uid://bsebjrxefvwxc" path="res://scenes/hud.tscn" id="7_hud"]
 [ext_resource type="PackedScene" uid="uid://b7p4s3fam2x1k" path="res://scenes/pause_menu.tscn" id="8_pause"]
 [ext_resource type="Texture2D" uid="uid://cq12nvocf1mub" path="res://assets/sprites/mapa2_inglaterra/minimap_track_pista2.png" id="9_minimap"]
@@ -88,6 +89,8 @@ stretch_mode = 5
 [node name="PauseMenu" parent="." unique_id=1104563387 instance=ExtResource("8_pause")]
 
 [node name="Musica" parent="." unique_id=1687510384 instance=ExtResource("7_4ewx0")]
+stream = ExtResource("15_musica")
+volume_db = -14.0
 
 [node name="Checkpoint1" type="Area2D" parent="." unique_id=924096270]
 position = Vector2(517, -2009)
