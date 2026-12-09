@@ -13,8 +13,8 @@ const RODAS_CARRO: Array[Vector2] = [
 ]
 
 const MULT_ASFALTO: float = 1.0
-const MULT_GRAMA: float = 0.62
-const MULT_AREIA: float = 0.42
+const MULT_GRAMA: float = 0.50
+const MULT_AREIA: float = 0.30
 const COR_GRAMA := Color("2E521C")
 const COR_BRITA := Color("6E665B")
 const COR_MARCA_OLEO := Color(0.05, 0.05, 0.07, 0.75)
@@ -34,6 +34,7 @@ const COR_MARCA_DRIFT := Color(0.1, 0.1, 0.1, 0.45)
 @onready var som_grama: AudioStreamPlayer2D = $SomGrama
 @onready var som_brita: AudioStreamPlayer2D = $SomBrita
 @onready var som_derrapagem: AudioStreamPlayer2D = $SomDerrapagem
+@onready var som_pulo: AudioStreamPlayer2D = $SomPulo
 @onready var particulas_terreno: CPUParticles2D = $ParticulasTerreno
 
 var imagem_mascara: Image
@@ -87,9 +88,10 @@ func aplica_oleo(duracao: float = 1.3):
 
 
 func aplica_rampa(duracao: float = 0.75, impulso: float = 140.0):
-	if caindo_no_rio:
+	if caindo_no_rio or modelo.tempo_no_ar > 0.0:
 		return
 	modelo.aplicar_rampa(duracao, impulso)
+	som_pulo.play()
 
 
 func aplicar_cor(indice: int) -> void:

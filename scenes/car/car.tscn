@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://darbnx15g3cvy" path="res://assets/sounds/grama_8bit.wav" id="6_grama"]
 [ext_resource type="AudioStream" uid="uid://ch202dtfj6gbr" path="res://assets/sounds/brita_8bit.wav" id="7_brita"]
 [ext_resource type="AudioStream" uid="uid://4d45axe7yxnx" path="res://assets/sounds/derrapagem_8bit.wav" id="8_derrapagem"]
+[ext_resource type="AudioStream" path="res://assets/sounds/pulo_8bit.wav" id="9_pulo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(78, 34)
@@ -66,6 +67,11 @@ bus = &"Efeitos"
 [node name="SomDerrapagem" type="AudioStreamPlayer2D" parent="." unique_id=1948273620]
 stream = ExtResource("8_derrapagem")
 volume_db = -24.0
+bus = &"Efeitos"
+
+[node name="SomPulo" type="AudioStreamPlayer2D" parent="." unique_id=1948273621]
+stream = ExtResource("9_pulo")
+volume_db = -8.0
 bus = &"Efeitos"
 
 [node name="ParticulasTerreno" type="CPUParticles2D" parent="." unique_id=1948273618]

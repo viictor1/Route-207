@@ -1,0 +1,269 @@
+[gd_scene format=3 uid="uid://dk34q1lguppw1"]
+
+[ext_resource type="Texture2D" uid="uid://c6thavpjl5wg4" path="res://assets/sprites/mapa3_brasil/mapa_pista3.png" id="1_53mr1"]
+[ext_resource type="PackedScene" uid="uid://eogo123encom" path="res://scenes/car/car.tscn" id="2_djeou"]
+[ext_resource type="Texture2D" uid="uid://cxvsupxo0rvlu" path="res://assets/sprites/mapa3_brasil/mapa-pista3-mask.png" id="3_vaioa"]
+[ext_resource type="Script" uid="uid://c5vo37s52v7ph" path="res://scenes/car/car_camera.gd" id="4_6h7l2"]
+[ext_resource type="PackedScene" uid="uid://bsebjrxefvwxc" path="res://scenes/hud.tscn" id="5_yytij"]
+[ext_resource type="Texture2D" uid="uid://cxiyy6ilcremd" path="res://assets/sprites/mapa3_brasil/minimap_track_pista3.png" id="6_yytij"]
+[ext_resource type="PackedScene" uid="uid://b7p4s3fam2x1k" path="res://scenes/pause_menu.tscn" id="7_1gq6s"]
+[ext_resource type="PackedScene" uid="uid://cj54rndp0lgqw" path="res://scenes/musica.tscn" id="8_qecdf"]
+[ext_resource type="Script" uid="uid://d1w6msng0622f" path="res://scenes/linha_chegada.gd" id="9_jnra7"]
+[ext_resource type="Script" uid="uid://dednth31qmox7" path="res://scripts/ramp.gd" id="10_qecdf"]
+[ext_resource type="Texture2D" uid="uid://bp0h6gm8mmvxf" path="res://assets/sprites/obstaculos/obstacle_ramp.png" id="11_kci4l"]
+[ext_resource type="Texture2D" uid="uid://bp5t4t5rr23u" path="res://assets/sprites/obstaculos/prop_dangerSign.png" id="12_kci4l"]
+[ext_resource type="Script" uid="uid://cpjls6rtjwn18" path="res://scripts/oil.gd" id="13_nv3t5"]
+[ext_resource type="Texture2D" uid="uid://dk1arl68yemjc" path="res://assets/sprites/obstaculos/obstacle_oil.png" id="14_wt1nl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1gq6s"]
+size = Vector2(55, 269)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5fxo8"]
+size = Vector2(50, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jnra7"]
+size = Vector2(31.629883, 755.9505)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f2lki"]
+radius = 9.0
+height = 24.0
+
+[node name="PistaBrasil" type="Node2D" unique_id=470029339]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=240765201]
+scale = Vector2(1.9, 1.9)
+texture = ExtResource("1_53mr1")
+
+[node name="Car" parent="." unique_id=2060131319 node_paths=PackedStringArray("mapa_sprite") instance=ExtResource("2_djeou")]
+position = Vector2(-5531, -3145)
+rotation = 3.1415927
+mapa_sprite = NodePath("../Sprite2D")
+mascara_superficie = ExtResource("3_vaioa")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=968473067]
+position = Vector2(-5569, -3176)
+zoom = Vector2(0.82, 0.82)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+script = ExtResource("4_6h7l2")
+
+[node name="Muros" type="StaticBody2D" parent="." unique_id=1245750958]
+collision_layer = 4
+
+[node name="MuroExterno" type="CollisionPolygon2D" parent="Muros" unique_id=1611882819]
+build_mode = 1
+polygon = PackedVector2Array(1068, -3327, 1186, -3327, 1300, -3319, 1414, -3302, 1492, -3283, 1560, -3258, 1632, -3219, 1676, -3181, 1706, -3135, 1716, -3103, 1718, -3057, 1710, -3008, 1697, -2960, 1651, -2850, 1533, -2618, 1490, -2519, 1457, -2424, 1442, -2345, 1442, -2267, 1452, -2231, 1465, -2204, 1488, -2172, 1531, -2126, 1598, -2073, 1744, -1982, 1923, -1892, 2189, -1780, 2459, -1682, 2888, -1545, 3963, -1267, 3979, -1267, 3982, -1282, 3946, -1296, 2905, -1564, 2877, -1708, 2863, -1814, 2860, -1966, 2865, -2020, 2882, -2096, 2920, -2189, 2966, -2259, 3030, -2328, 3093, -2375, 3162, -2413, 3241, -2443, 3302, -2459, 3481, -2487, 3705, -2514, 3960, -2535, 4229, -2546, 4414, -2546, 4588, -2538, 4771, -2519, 4885, -2498, 5005, -2464, 5090, -2426, 5147, -2386, 5193, -2333, 5229, -2253, 5248, -2162, 5255, -2073, 5259, -1852, 5269, -1702, 5282, -1611, 5303, -1526, 5322, -1417, 5339, -1229, 5341, -1089, 5333, -916, 5309, -676, 5261, -340, 5259, -247, 5267, -220, 5292, -184, 5347, -120, 5529, 65, 6414, 893, 6758, 1233, 6893, 1378, 7011, 1516, 7064, 1588, 7098, 1644, 7123, 1695, 7155, 1782, 7199, 1953, 7226, 2115, 7248, 2348, 7256, 2536, 7256, 2759, 7245, 3008, 7216, 3304, 7190, 3490, 7148, 3714, 7098, 3922, 7049, 4089, 7000, 4229, 6929, 4395, 6851, 4541, 6764, 4670, 6698, 4748, 6595, 4839, 6526, 4883, 6447, 4919, 6350, 4944, 6289, 4942, 6240, 4923, 6213, 4904, 6177, 4868, 6129, 4798, 6099, 4737, 6046, 4596, 5985, 4374, 5918, 4060, 5841, 3642, 5766, 3279, 5706, 3021, 5620, 2719, 5540, 2489, 5449, 2276, 5330, 2042, 5200, 1820, 5064, 1609, 4908, 1395, 4737, 1188, 4585, 1028, 4442, 899, 4305, 794, 4152, 701, 4018, 642, 3941, 618, 3836, 597, 3713, 585, 3606, 583, 3492, 591, 3378, 610, 3293, 633, 3209, 663, 3078, 728, 2996, 779, 2918, 836, 2778, 956, 2516, 1210, 2375, 1338, 2212, 1467, 2080, 1552, 1913, 1640, 1813, 1682, 1714, 1716, 1528, 1763, 1431, 1780, 1290, 1797, 1119, 1807, 1022, 1807, 944, 1799, 882, 1786, 821, 1765, 766, 1737, 718, 1702, 680, 1666, 646, 1624, 619, 1585, 581, 1512, 549, 1434, 454, 1157, 405, 1058, 369, 1007, 325, 961, 287, 933, 249, 912, 177, 887, 135, 887, 66, 901, -101, 954, -399, 1072, -944, 1315, -1438, 1556, -1537, 1611, -1693, 1721, -1921, 1868, -2242, 2056, -2248, 2060, -2405, 2138, -2652, 2248, -2867, 2331, -3053, 2392, -3219, 2430, -3283, 2459, -3336, 2497, -3371, 2533, -3393, 2567, -3409, 2603, -3416, 2641, -3414, 2688, -3405, 2721, -3386, 2755, -3354, 2791, -3312, 2822, -3247, 2852, -3200, 2867, -3127, 2882, -2913, 2909, -2637, 2932, -2442, 2941, -2394, 2941, -2115, 2939, -2080, 2939, -1864, 2918, -1729, 2888, -1689, 2873, -1630, 2835, -1568, 2782, -1486, 2700, -1305, 2495, -1062, 2196, -887, 1993, -766, 1866, -661, 1775, -600, 1735, -562, 1718, -435, 1689, -314, 1670, -213, 1661, -30, 1659, 106, 1672, 243, 1700, 367, 1742, 471, 1794, 568, 1860, 646, 1934, 697, 2001, 749, 2098, 775, 2181, 788, 2267, 787, 2379, 775, 2451, 760, 2510, 712, 2633, 648, 2751, 568, 2863, 483, 2936, 272, 3093, -36, 3310, -361, 3526, -642, 3703, -882, 3844, -1155, 3988, -1355, 4076, -1476, 4115, -1554, 4131, -1609, 4129, -2358, 4017, -3080, 4017, -3205, 4049, -3395, 4089, -3542, 4115, -3751, 4146, -4045, 4170, -4161, 4172, -4319, 4165, -4416, 4152, -4474, 4132, -4577, 4089, -4697, 4030, -4904, 3918, -5094, 3808, -5529, 3538, -5966, 3245, -6363, 2956, -6627, 2744, -6739, 2643, -6834, 2548, -6895, 2476, -6926, 2430, -6944, 2390, -6956, 2345, -6960, 2270, -6950, 2208, -6929, 2141, -6899, 2077, -6868, 2025, -6812, 1946, -6711, 1830, -6564, 1687, -6331, 1484, -6226, 1383, -6192, 1341, -6173, 1307, -6169, 1267, -6175, 1254, -6211, 1226, -6344, 1144, -6582, 1013, -7397, 606, -7661, 466, -7917, 315, -8107, 190, -8252, 82, -8350, -2, -8455, -103, -8539, -198, -8618, -308, -8666, -390, -8708, -483, -8738, -580, -8772, -741, -8791, -874, -8812, -1104, -8822, -1305, -8824, -1733, -8820, -1877, -8803, -2210, -8784, -2398, -8742, -2521, -8654, -2690, -8569, -2825, -8440, -2998, -8356, -3093, -8261, -3179, -8193, -3217, -8092, -3253, -7961, -3283, -7839, -3302, -7712, -3316, -7551, -3325)
+
+[node name="MuroInterno" type="CollisionPolygon2D" parent="Muros" unique_id=1487260805]
+build_mode = 1
+polygon = PackedVector2Array(-8020, -2854, -8001, -2802, -7963, -2749, -7917, -2698, -7729, -2512, -7640, -2409, -7606, -2360, -7579, -2308, -7566, -2265, -7564, -2227, -7577, -2174, -7627, -2075, -7712, -1948, -7893, -1708, -8028, -1514, -8105, -1383, -8159, -1273, -8191, -1184, -8208, -1112, -8216, -1045, -8214, -977, -8206, -931, -8191, -882, -8164, -825, -8134, -773, -8081, -699, -8026, -635, -7961, -568, -7818, -443, -7617, -293, -7406, -154, -7171, -11, -6859, 165, -6181, 538, -5951, 671, -5744, 798, -5527, 944, -5419, 1026, -5290, 1136, -5189, 1239, -5128, 1315, -5050, 1442, -4993, 1569, -4961, 1687, -4951, 1771, -4953, 1864, -4965, 1949, -5005, 2158, -5012, 2255, -5010, 2320, -4999, 2405, -4965, 2536, -4942, 2757, -4927, 2858, -4902, 2964, -4877, 3040, -4841, 3124, -4799, 3198, -4761, 3253, -4714, 3310, -4659, 3365, -4585, 3426, -4484, 3490, -4381, 3542, -4292, 3578, -4140, 3627, -4003, 3663, -3865, 3694, -3544, 3745, -3348, 3766, -3162, 3779, -3076, 3783, -2056, 3783, -1887, 3743, -1720, 3686, -1552, 3604, -1484, 3561, -1402, 3498, -1322, 3420, -1290, 3382, -1220, 3281, -198, 2436, -196, 2421, -211, 2417, -224, 2426, -1229, 3264, -1246, 3268, -1340, 3258, -1530, 3251, -2160, 3238, -2455, 3232, -3521, 3213, -3667, 3203, -3790, 3177, -3865, 3148, -3912, 3124, -3988, 3068, -4030, 3027, -4072, 2970, -4100, 2915, -4117, 2869, -4136, 2768, -4138, 2713, -4131, 2630, -4114, 2552, -4098, 2504, -4038, 2369, -3979, 2274, -3901, 2174, -3878, 2156, -3836, 2136, -3768, 2111, -3600, 2071, -3372, 2033, -3068, 1993, -2837, 1974, -2692, 1955, -2590, 1932, -2523, 1906, -2396, 1839, -2221, 1735, -2179, 1708, -1847, 1499, -1832, 1488, -505, 652, -399, 595, -264, 543, -160, 519, -17, 502, 80, 496, 272, 496, 572, 519, 1197, 597, 1537, 623, 1824, 623, 1932, 616, 2075, 598, 2299, 555, 2428, 521, 2567, 477, 3234, 228, 4224, -129, 4497, 97, 4837, 399, 5134, 688, 5303, 866, 5506, 1100, 5685, 1328, 5850, 1566, 5996, 1807, 6122, 2050, 6217, 2270, 6289, 2474, 6359, 2730, 6401, 2945, 6428, 3158, 6439, 3344, 6439, 3561, 6424, 3800, 6439, 3804, 6445, 3796, 6464, 3532, 6462, 3279, 6439, 3023, 6394, 2763, 6359, 2622, 6321, 2491, 6247, 2280, 6150, 2054, 6014, 1790, 5871, 1556, 5700, 1311, 5527, 1091, 5310, 842, 5126, 648, 4858, 388, 4492, 63, 4239, -142, 4368, -331, 4435, -410, 4511, -490, 4604, -1849, 4820, -2014, 4830, -2024, 4826, -2039, 4811, -2037, 4592, -1866, 3435, -1987, 3410, -1987, 3407, -1984, 3407, -1972, 3414, -1966, 4583, -1845, 4494, -547, 4488, -509, 4353, -580, 4239, -633, 4100, -686, 4053, -695, 3969, -703, 3872, -722, 3589, -796, 3264, -897, 2550, -1142, 1708, -1446, 1607, -1490, 1480, -1552, 1322, -1644, 1205, -1725, 1083, -1828, 1003, -1911, 937, -2001, 861, -2139, 813, -2252, 752, -2432, 688, -2662, 665, -2719, 625, -2787, 555, -2888, 469, -2989, 395, -3061, -7328, -3061, -7450, -3053, -7600, -3036, -7727, -3013, -7824, -2989, -7915, -2956, -7990, -2918, -8008, -2901, -8016, -2888)
+
+[node name="HUD" parent="." unique_id=1793106794 instance=ExtResource("5_yytij")]
+
+[node name="Minimapa" parent="HUD" index="1" unique_id=1486757852]
+mundo_min = Vector2(-10450, -5700)
+mundo_max = Vector2(10450, 5700)
+margem = Vector2(0, 0)
+
+[node name="Pista" parent="HUD/Minimapa" index="1" unique_id=271131233]
+offset_left = 11.0
+offset_top = 21.0
+offset_right = 265.0
+offset_bottom = 159.0
+texture = ExtResource("6_yytij")
+stretch_mode = 5
+
+[node name="PauseMenu" parent="." unique_id=1104563387 instance=ExtResource("7_1gq6s")]
+
+[node name="Musica" parent="." unique_id=1687510384 instance=ExtResource("8_qecdf")]
+
+[node name="LinhaChegada" type="Area2D" parent="." unique_id=1115640349 node_paths=PackedStringArray("label_volta", "label_tempo", "label_melhor", "checkpoints")]
+position = Vector2(-5657, -3193)
+script = ExtResource("9_jnra7")
+label_volta = NodePath("../HUD/CantoDireito/LinhaVolta/LabelVolta")
+label_tempo = NodePath("../HUD/CantoDireito/LinhaTempo/LabelTempo")
+label_melhor = NodePath("../HUD/CantoDireito/LinhaMelhor/LabelMelhorTempo")
+checkpoints = [NodePath("../Checkpoint1"), NodePath("../Checkpoint2"), NodePath("../Checkpoint3"), NodePath("../Checkpoint4"), NodePath("../Checkpoint5"), NodePath("../Checkpoint6"), NodePath("../Checkpoint7")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LinhaChegada" unique_id=742617093]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_1gq6s")
+
+[node name="Rampa" type="Area2D" parent="." unique_id=770493543]
+position = Vector2(-2062, 3087.0002)
+rotation = 2.3911011
+scale = Vector2(1.9999999, 1.9999999)
+script = ExtResource("10_qecdf")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Rampa" unique_id=1338506450]
+rotation = 2.3911011
+scale = Vector2(2, 2)
+texture = ExtResource("11_kci4l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rampa" unique_id=1502608498]
+rotation = 2.3911011
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_5fxo8")
+
+[node name="Rampa2" type="Area2D" parent="." unique_id=1113457730]
+position = Vector2(-2296.0002, 1918.0002)
+rotation = 0.5934119
+scale = Vector2(2, 2)
+script = ExtResource("10_qecdf")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Rampa2" unique_id=130285761]
+rotation = 0.5934119
+scale = Vector2(2, 2)
+texture = ExtResource("11_kci4l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rampa2" unique_id=1173014129]
+rotation = 0.5934119
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_5fxo8")
+
+[node name="RespawnRioSuperior" type="Marker2D" parent="." unique_id=1751843680 groups=["respawn_rio"]]
+position = Vector2(-1797, 1626)
+scale = Vector2(1.9, 1.9)
+
+[node name="RespawnRioInferior" type="Marker2D" parent="." unique_id=1148655121 groups=["respawn_rio"]]
+position = Vector2(-2495.0002, 3091)
+scale = Vector2(3.61, 3.61)
+
+[node name="Checkpoint1" type="Area2D" parent="." unique_id=1626261855]
+position = Vector2(-7390, -3191)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint1" unique_id=1733511394]
+position = Vector2(1, -13.5)
+shape = SubResource("RectangleShape2D_jnra7")
+
+[node name="Checkpoint2" type="Area2D" parent="." unique_id=1833458251]
+position = Vector2(-6548, 690.0001)
+rotation = -1.2793263
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint2" unique_id=205298878]
+position = Vector2(8.4021, -11.278809)
+rotation = -1.2793263
+shape = SubResource("RectangleShape2D_jnra7")
+
+[node name="Checkpoint3" type="Area2D" parent="." unique_id=547837000]
+position = Vector2(-2571, 3072.9995)
+rotation = -3.1398473
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint3" unique_id=1935066042]
+position = Vector2(8.4021, -11.278809)
+rotation = -3.1398473
+shape = SubResource("RectangleShape2D_jnra7")
+
+[node name="Checkpoint4" type="Area2D" parent="." unique_id=1901744776]
+position = Vector2(-339, 812)
+rotation = 0.00349075
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint4" unique_id=1824177684]
+position = Vector2(8.4021, -11.278809)
+rotation = -3.1398473
+shape = SubResource("RectangleShape2D_jnra7")
+
+[node name="Checkpoint5" type="Area2D" parent="." unique_id=2077726722]
+position = Vector2(2090, 1303)
+rotation = 0.0069815
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint5" unique_id=1446222768]
+position = Vector2(8.4021, -11.278809)
+rotation = -3.1398473
+shape = SubResource("RectangleShape2D_jnra7")
+
+[node name="Checkpoint6" type="Area2D" parent="." unique_id=1673249970]
+position = Vector2(5488, 483.99976)
+rotation = -1.150172
+scale = Vector2(0.9999998, 0.9999998)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint6" unique_id=1223218727]
+position = Vector2(8.265503, -11.336426)
+rotation = -1.150172
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_jnra7")
+
+[node name="Checkpoint7" type="Area2D" parent="." unique_id=998048368]
+position = Vector2(1380.999, -1789.9998)
+rotation = -1.2531464
+scale = Vector2(0.9999996, 0.9999996)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint7" unique_id=1449545233]
+position = Vector2(8.265503, -11.336426)
+rotation = -1.2531464
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_jnra7")
+
+[node name="PropDangerSign" type="Sprite2D" parent="." unique_id=386984409]
+position = Vector2(-1700.9999, 2771.9995)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("12_kci4l")
+
+[node name="PropDangerSign2" type="Sprite2D" parent="." unique_id=1475640256]
+position = Vector2(-2947.0002, 1899)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("12_kci4l")
+
+[node name="Oleo" type="Area2D" parent="." unique_id=574070757]
+position = Vector2(-2695, -3273)
+rotation = -1.865757
+scale = Vector2(3, 3)
+script = ExtResource("13_nv3t5")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Oleo" unique_id=1742558048]
+texture = ExtResource("14_wt1nl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Oleo" unique_id=928982970]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_f2lki")
+
+[node name="Oleo2" type="Area2D" parent="." unique_id=1946152988]
+position = Vector2(-1691, -3146)
+scale = Vector2(1.5, 1.5)
+script = ExtResource("13_nv3t5")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Oleo2" unique_id=440148456]
+scale = Vector2(2, 2)
+texture = ExtResource("14_wt1nl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Oleo2" unique_id=77848568]
+rotation = 1.5707964
+scale = Vector2(2, 2)
+shape = SubResource("CapsuleShape2D_f2lki")
+
+[node name="Oleo3" type="Area2D" parent="." unique_id=1110643294]
+position = Vector2(-1535, 3833)
+scale = Vector2(3, 3)
+script = ExtResource("13_nv3t5")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Oleo3" unique_id=1099503269]
+texture = ExtResource("14_wt1nl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Oleo3" unique_id=867923629]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_f2lki")
+
+[node name="Oleo4" type="Area2D" parent="." unique_id=1279870344]
+position = Vector2(5877, 2791.0002)
+rotation = 0.9948377
+scale = Vector2(3, 3)
+script = ExtResource("13_nv3t5")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Oleo4" unique_id=1384508210]
+texture = ExtResource("14_wt1nl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Oleo4" unique_id=1383358599]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_f2lki")
+
+[connection signal="body_entered" from="LinhaChegada" to="LinhaChegada" method="_on_body_entered"]
+
+[editable path="HUD"]
