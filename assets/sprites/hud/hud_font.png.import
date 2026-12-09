@@ -12,9 +12,9 @@ dest_files=["res://.godot/imported/hud_font.png-3476f831fe59d3ba4cd4c88b148d2c2d
 
 [params]
 
-character_ranges=PackedStringArray("\'0\'-\'9\'", "\' \'", "\'A\'", "\'V\'", "\'M\'", "\'Ç\'", "\'º\'", "\':\'", "\'/\'", "\'.\'", "\'!\'", "\'I\'")
+character_ranges=PackedStringArray("\'0\'-\'9\'", "\' \'", "\'A\'", "\'V\'", "\'M\'", "\'Ç\'", "\'º\'", "\':\'", "\'/\'", "\'.\'", "\'!\'", "\'I\'", "\'P\'")
 kerning_pairs=PackedStringArray()
-columns=21
+columns=22
 rows=1
 image_margin=Rect2i(0, 0, 0, 0)
 character_margin=Rect2i(0, 0, 0, 0)

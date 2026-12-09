@@ -48,7 +48,10 @@ func _on_body_entered(body: Node2D):
 
 
 func atualizar_label_volta():
-	label_volta.text = "V: %d / %d" % [voltas, total_voltas]
+	if GameState.modo_corrida:
+		label_volta.text = "V: %d / %d" % [voltas, total_voltas]
+	else:
+		label_volta.text = "V: %d" % voltas
 
 
 func formatar(tempo: float) -> String:
