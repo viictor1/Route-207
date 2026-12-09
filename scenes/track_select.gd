@@ -5,6 +5,8 @@ const TRACK_1_SCENE := "res://scenes/main.tscn"
 const TRACK_2_SCENE := "res://scenes/pista_2.tscn"
 const TRACK_3_SCENE := "res://scenes/pista_inglaterra.tscn"
 
+const COLOR_SELECT_SCENE := "res://scenes/selecao_cor.tscn"
+
 @onready var _track_1_button: Button = $Center/MenuBox/TrackGrid/Track1Button
 @onready var _track_2_button: Button = $Center/MenuBox/TrackGrid/Track2Button
 @onready var _track_3_button: Button = $Center/MenuBox/TrackGrid/Track3Button
@@ -32,12 +34,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_track_1_pressed() -> void:
-	get_tree().change_scene_to_file(TRACK_1_SCENE)
+	GameState.cena_pista = TRACK_1_SCENE
+	get_tree().change_scene_to_file(COLOR_SELECT_SCENE)
 
 
 func _on_track_2_pressed() -> void:
 	if ResourceLoader.exists(TRACK_2_SCENE):
-		get_tree().change_scene_to_file(TRACK_2_SCENE)
+		GameState.cena_pista = TRACK_2_SCENE
+		get_tree().change_scene_to_file(COLOR_SELECT_SCENE)
 
 func _on_track_3_pressed() -> void:
 	if ResourceLoader.exists(TRACK_3_SCENE):

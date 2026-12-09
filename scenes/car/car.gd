@@ -1,6 +1,7 @@
 class_name Car
 extends CharacterBody2D
 
+signal colidiu_com_carro(outro: Car, impacto: float)
 const GRUPO := &"player"
 const GRUPO_RESPAWN_RIO := &"respawn_rio"
 
@@ -23,6 +24,7 @@ const COR_MARCA_DRIFT := Color(0.1, 0.1, 0.1, 0.45)
 @export var rotacao_inicial_sprite: float = 90.0
 @export var mapa_sprite: Sprite2D
 @export var mascara_superficie: Texture2D = preload("res://assets/sprites/mapa-eua-mask.png")
+@export var eh_jogador: bool = true
 @export var tempo_respawn_rio: float = 1.2
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -36,6 +38,8 @@ const COR_MARCA_DRIFT := Color(0.1, 0.1, 0.1, 0.45)
 
 var imagem_mascara: Image
 var tamanho_mascara: Vector2
+var controlador: Node = null
+var _tempo_contato: float = 0.0
 var pode_andar: bool = false
 var caindo_no_rio: bool = false
 var rodas_areia: int = 0
@@ -45,11 +49,21 @@ var marcas_no_oleo: bool = false
 
 
 func _ready():
-	add_to_group(GRUPO)
+	if eh_jogador:
+		add_to_group(&"player")
+	else:
+		add_to_group(&"rival")
+	add_to_group(&"corredor")
+	controlador = get_node_or_null("AIController")
+	if not eh_jogador:
+		som_motor.stop()
+		som_motor.autoplay = false
 	if modelo == null:
 		modelo = CarModel.new()
 	modelo.angulo = rotation
 	sprite.rotation = deg_to_rad(rotacao_inicial_sprite)
+	if eh_jogador:
+		aplicar_cor(GameState.cor_jogador)
 
 	if mapa_sprite == null:
 		mapa_sprite = get_parent().get_node_or_null("MapaEua") as Sprite2D
@@ -78,6 +92,10 @@ func aplica_rampa(duracao: float = 0.75, impulso: float = 140.0):
 	modelo.aplicar_rampa(duracao, impulso)
 
 
+func aplicar_cor(indice: int) -> void:
+	sprite.texture = CoresCarro.textura(indice)
+
+
 func _physics_process(delta: float):
 	if not pode_andar or caindo_no_rio:
 		return
@@ -92,19 +110,39 @@ func _physics_process(delta: float):
 
 	atualizar_terreno()
 
-	var acelerador := Input.get_axis("brake", "throttle")
-	var direcao := Input.get_axis("steer_left", "steer_right")
-	var freio_mao := Input.is_action_pressed("handbrake")
+	var acelerador := 0.0
+	var direcao := 0.0
+	var freio_mao := false
+	if controlador != null and controlador.has_method("obter_controles"):
+		var controles: Dictionary = controlador.obter_controles(delta)
+		acelerador = controles.get("acelerador", 0.0)
+		direcao = controles.get("direcao", 0.0)
+		freio_mao = controles.get("freio_mao", false)
+	else:
+		acelerador = Input.get_axis("brake", "throttle")
+		direcao = Input.get_axis("steer_left", "steer_right")
+		freio_mao = Input.is_action_pressed("handbrake")
 
 	modelo.atualizar_fisica(acelerador, direcao, freio_mao, delta)
+
+	_tempo_contato = maxf(_tempo_contato - delta, 0.0)
 
 	velocity = modelo.velocidade
 	rotation = modelo.angulo
 	move_and_slide()
 
+	var resolveu_carro := false
 	for i in get_slide_collision_count():
-		var normal := get_slide_collision(i).get_normal()
-		if modelo.velocidade.dot(normal) < 0.0:
+		var colisao := get_slide_collision(i)
+		var normal := colisao.get_normal()
+		var corpo := colisao.get_collider()
+		if corpo is Car:
+			# Um contato entre dois carros pode gerar varios pontos; resolve
+			# o par uma vez por frame para nao multiplicar o empurrao.
+			if not resolveu_carro:
+				resolveu_carro = true
+				_resolver_colisao_carro(corpo as Car, normal)
+		elif modelo.velocidade.dot(normal) < 0.0:
 			modelo.velocidade = modelo.velocidade.slide(normal)
 
 	var t := clampf(absf(modelo.velocidade_frente) / modelo.velocidade_maxima, 0.0, 1.0)
@@ -113,6 +151,35 @@ func _physics_process(delta: float):
 
 	_atualizar_efeitos_terreno(t)
 	_atualizar_derrapagem(t)
+
+
+func _resolver_colisao_carro(outro: Car, normal: Vector2) -> void:
+	var velocidade_relativa := modelo.velocidade - outro.modelo.velocidade
+	var aproximacao := velocidade_relativa.dot(normal)
+	if aproximacao >= 0.0:
+		return
+
+	# So um dos dois carros resolve o par; senao a resposta seria aplicada
+	# duas vezes (um freava e o outro acelerava sozinho).
+	if get_instance_id() > outro.get_instance_id():
+		return
+
+	var impacto := -aproximacao
+	# Reparte a perda de velocidade de aproximacao entre os dois: o de tras
+	# perde, o da frente ganha, e os dois raspam em vez de parar de vez.
+	var troca := impacto * 0.3
+	modelo.velocidade += normal * troca
+	outro.modelo.velocidade -= normal * troca
+
+	if _tempo_contato <= 0.0:
+		_tempo_contato = 0.18
+		colidiu_com_carro.emit(outro, impacto)
+
+		# Descola os carros lateralmente para nao ficarem grudados.
+		var tangente := normal.orthogonal()
+		var afastar := global_position - outro.global_position
+		var lado := signf(afastar.dot(tangente))
+		modelo.velocidade += tangente * lado * minf(impacto * 0.28, 120.0)
 
 
 func atualizar_terreno():
