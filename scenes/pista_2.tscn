@@ -72,6 +72,7 @@ polygon = PackedVector2Array(-1982, 734, 984, 736, 1159, 707, 1329, 659, 1459, 5
 [node name="LinhaChegada" type="Area2D" parent="." unique_id=1697332815 node_paths=PackedStringArray("label_volta", "label_tempo", "label_melhor", "checkpoints")]
 position = Vector2(-501, 625)
 script = ExtResource("5_860sr")
+total_voltas = 10
 label_volta = NodePath("../HUD/CantoDireito/LinhaVolta/LabelVolta")
 label_tempo = NodePath("../HUD/CantoDireito/LinhaTempo/LabelTempo")
 label_melhor = NodePath("../HUD/CantoDireito/LinhaMelhor/LabelMelhorTempo")

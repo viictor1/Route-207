@@ -81,6 +81,7 @@ stretch_mode = 5
 [node name="LinhaChegada" type="Area2D" parent="." unique_id=1115640349 node_paths=PackedStringArray("label_volta", "label_tempo", "label_melhor", "checkpoints")]
 position = Vector2(-5657, -3193)
 script = ExtResource("9_jnra7")
+total_voltas = 5
 label_volta = NodePath("../HUD/CantoDireito/LinhaVolta/LabelVolta")
 label_tempo = NodePath("../HUD/CantoDireito/LinhaTempo/LabelTempo")
 label_melhor = NodePath("../HUD/CantoDireito/LinhaMelhor/LabelMelhorTempo")
@@ -210,9 +211,9 @@ scale = Vector2(2.5, 2.5)
 texture = ExtResource("12_kci4l")
 
 [node name="Oleo" type="Area2D" parent="." unique_id=574070757]
-position = Vector2(-2695, -3273)
-rotation = -1.865757
-scale = Vector2(3, 3)
+position = Vector2(-1937, -3260)
+rotation = -3.1416
+scale = Vector2(4, 4)
 script = ExtResource("13_nv3t5")
 metadata/_edit_group_ = true
 
@@ -224,8 +225,9 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_f2lki")
 
 [node name="Oleo2" type="Area2D" parent="." unique_id=1946152988]
-position = Vector2(-1691, -3146)
-scale = Vector2(1.5, 1.5)
+position = Vector2(-2773, -3260)
+rotation = -3.1416
+scale = Vector2(4, 4)
 script = ExtResource("13_nv3t5")
 metadata/_edit_group_ = true
 
@@ -252,9 +254,9 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_f2lki")
 
 [node name="Oleo4" type="Area2D" parent="." unique_id=1279870344]
-position = Vector2(5877, 2791.0002)
-rotation = 0.9948377
-scale = Vector2(3, 3)
+position = Vector2(6070, 3151)
+rotation = 1.3435
+scale = Vector2(4, 4)
 script = ExtResource("13_nv3t5")
 metadata/_edit_group_ = true
 
@@ -273,6 +275,36 @@ scale = Vector2(1.5, 4.5)
 [node name="BoostPad2" parent="." instance=ExtResource("15_boost")]
 position = Vector2(-3797, 3840)
 rotation = 1.6232
+scale = Vector2(1.5, 4.5)
+
+[node name="BoostPad3" parent="." instance=ExtResource("15_boost")]
+position = Vector2(419, -3260)
+rotation = -1.5708
+scale = Vector2(1.5, 4.5)
+
+[node name="BoostPad4" parent="." instance=ExtResource("15_boost")]
+position = Vector2(-341, -3260)
+rotation = -1.5708
+scale = Vector2(1.5, 4.5)
+
+[node name="BoostPad5" parent="." instance=ExtResource("15_boost")]
+position = Vector2(-1101, -3260)
+rotation = -1.5708
+scale = Vector2(1.5, 4.5)
+
+[node name="BoostPad6" parent="." instance=ExtResource("15_boost")]
+position = Vector2(5363, 1443)
+rotation = 2.4949
+scale = Vector2(1.5, 4.5)
+
+[node name="BoostPad7" parent="." instance=ExtResource("15_boost")]
+position = Vector2(5664, 1913)
+rotation = 2.6582
+scale = Vector2(1.5, 4.5)
+
+[node name="BoostPad8" parent="." instance=ExtResource("15_boost")]
+position = Vector2(5885, 2455)
+rotation = 2.8406
 scale = Vector2(1.5, 4.5)
 
 [connection signal="body_entered" from="LinhaChegada" to="LinhaChegada" method="_on_body_entered"]

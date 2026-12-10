@@ -10,6 +10,15 @@
 [ext_resource type="AudioStream" uid="uid://4d45axe7yxnx" path="res://assets/sounds/derrapagem_8bit.wav" id="8_derrapagem"]
 [ext_resource type="AudioStream" path="res://assets/sounds/pulo_8bit.wav" id="9_pulo"]
 
+[sub_resource type="Resource" id="Resource_modelo"]
+resource_local_to_scene = true
+script = ExtResource("3_model")
+velocidade_maxima = 1150.0
+aceleracao = 750.0
+desaceleracao_fora_pista = 850.0
+reducao_curva_alta_vel = 0.45
+aderencia = 13.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(78, 34)
 
@@ -18,6 +27,7 @@ z_index = 5
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_car")
+modelo = SubResource("Resource_modelo")
 tempo_respawn_rio = 2.2
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=198961405]
