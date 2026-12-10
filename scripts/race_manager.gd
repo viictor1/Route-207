@@ -12,16 +12,20 @@ extends Node2D
 const CORES_RIVAIS: Array[int] = [1, 2, 6, 3, 5, 4]  # verde, amarelo, roxo, laranja, rosa, vermelho
 
 var _rivais: Array[Car] = []
+var _linha_posicao: Control
 var _hud_posicao: Label
 var _linha_chegada: Node
+var _ultimo_indice: Dictionary = {}
+var _voltas_progresso: Dictionary = {}
 
 
 func _ready() -> void:
 	_carregar_caminho()
-	_hud_posicao = get_parent().get_node_or_null("HUD/LabelPosicao") as Label
+	_linha_posicao = get_parent().get_node_or_null("HUD/CantoDireito/LinhaPosicao") as Control
+	_hud_posicao = get_parent().get_node_or_null("HUD/CantoDireito/LinhaPosicao/LabelPosicao") as Label
 	_linha_chegada = get_parent().get_node_or_null("LinhaChegada")
-	if _hud_posicao != null:
-		_hud_posicao.visible = GameState.modo_corrida
+	if _linha_posicao != null:
+		_linha_posicao.visible = GameState.modo_corrida
 	if GameState.modo_corrida:
 		_criar_rivais.call_deferred()
 
@@ -110,24 +114,33 @@ func _process(_delta: float) -> void:
 	carros.sort_custom(func(a, b): return progressos[a] > progressos[b])
 	var posicao := carros.find(jogador) + 1
 	if posicao > 0:
-		_hud_posicao.text = "P: %d/%d" % [posicao, carros.size()]
+		_hud_posicao.text = "P: %d / %d" % [posicao, carros.size()]
 
 
 func _progresso(carro: Car) -> float:
-	var voltas := 0
-	var ai := carro.get_node_or_null("AIController") as AIController
-	if ai != null:
-		voltas = ai.voltas
-	elif _linha_chegada != null:
-		voltas = _linha_chegada.voltas
-
+	var n := waypoints.size()
 	var indice := 0
 	var menor := INF
-	for i in waypoints.size():
+	for i in n:
 		var d := carro.global_position.distance_squared_to(waypoints[i])
 		if d < menor:
 			menor = d
 			indice = i
-	var proximo := waypoints[(indice + 1) % waypoints.size()]
+
+	if not _ultimo_indice.has(carro):
+		_ultimo_indice[carro] = indice
+		# Carros que largam logo atras da linha (final da curva) comecam em -1
+		# para que cruzar o waypoint 0 na largada alinhe todos na volta 0.
+		_voltas_progresso[carro] = -1 if indice > n * 3 / 4 else 0
+	else:
+		var anterior: int = _ultimo_indice[carro]
+		if anterior > n * 3 / 4 and indice < n / 4:
+			_voltas_progresso[carro] += 1
+		elif anterior < n / 4 and indice > n * 3 / 4:
+			_voltas_progresso[carro] -= 1
+		_ultimo_indice[carro] = indice
+
+	var voltas: int = _voltas_progresso[carro]
+	var proximo := waypoints[(indice + 1) % n]
 	var distancia := carro.global_position.distance_to(proximo)
-	return float(voltas * waypoints.size() + indice) * 10000.0 - distancia
+	return float(voltas * n + indice) * 10000.0 - distancia
