@@ -5,6 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://cnxisf2s7kd17" path="res://assets/sprites/menu/utfpr_logo.png" id="3_6tua7"]
 [ext_resource type="Texture2D" uid="uid://cst1rbqasr13b" path="res://assets/sprites/menu/botao.png" id="3_53twu"]
 [ext_resource type="Texture2D" uid="uid://csv7lrvl2rwea" path="res://assets/sprites/menu/botao SELECIONADO.png" id="4_6tua7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bandeiras/eua.png" id="50_eua"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bandeiras/inglaterra.png" id="50_inglaterra"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bandeiras/brasil.png" id="50_brasil"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bandeiras/china.png" id="50_china"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mhnvy"]
 texture = ExtResource("3_53twu")
@@ -18,12 +22,18 @@ texture = ExtResource("4_6tua7")
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v86rl"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13sgg"]
+content_margin_left = 14.0
+content_margin_right = 14.0
 texture = ExtResource("3_53twu")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ufwb2"]
+content_margin_left = 14.0
+content_margin_right = 14.0
 texture = ExtResource("4_6tua7")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_70i5f"]
+content_margin_left = 14.0
+content_margin_right = 14.0
 texture = ExtResource("4_6tua7")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6cdou"]
@@ -98,19 +108,8 @@ theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 14
 columns = 2
 
-[node name="Track1Button" type="Button" parent="Center/MenuBox/TrackGrid" unique_id=638952793]
-custom_minimum_size = Vector2(280, 56)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxTexture_mhnvy")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_4ytvr")
-theme_override_styles/hover = SubResource("StyleBoxTexture_g3eks")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_v86rl")
-text = "Pista 1 - EUA"
-
 [node name="Track2Button" type="Button" parent="Center/MenuBox/TrackGrid" unique_id=677321091]
-custom_minimum_size = Vector2(280, 56)
+custom_minimum_size = Vector2(340, 56)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
 theme_override_colors/font_disabled_color = Color(0.4, 0.427451, 0.478431, 1)
@@ -118,10 +117,11 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxTexture_13sgg")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ufwb2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_70i5f")
-text = "Pista 1b - EUA"
+text = "Pista 1 - EUA"
+icon = ExtResource("50_eua")
 
 [node name="Track3Button" type="Button" parent="Center/MenuBox/TrackGrid" unique_id=560894544]
-custom_minimum_size = Vector2(280, 56)
+custom_minimum_size = Vector2(340, 56)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
 theme_override_colors/font_disabled_color = Color(0.4, 0.427451, 0.478431, 1)
@@ -130,9 +130,10 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_13sgg")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ufwb2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_70i5f")
 text = "Pista 2 - Inglaterra"
+icon = ExtResource("50_inglaterra")
 
 [node name="Track4Button" type="Button" parent="Center/MenuBox/TrackGrid" unique_id=443934656]
-custom_minimum_size = Vector2(280, 56)
+custom_minimum_size = Vector2(340, 56)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
 theme_override_colors/font_disabled_color = Color(0.4, 0.427451, 0.478431, 1)
@@ -141,6 +142,19 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_13sgg")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ufwb2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_70i5f")
 text = "Pista 3 - Brasil"
+icon = ExtResource("50_brasil")
+
+[node name="Track5Button" type="Button" parent="Center/MenuBox/TrackGrid" unique_id=1739204518]
+custom_minimum_size = Vector2(340, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
+theme_override_colors/font_disabled_color = Color(0.4, 0.427451, 0.478431, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_13sgg")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ufwb2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_70i5f")
+text = "Pista 4 - China"
+icon = ExtResource("50_china")
 
 [node name="BackButton" type="Button" parent="Center/MenuBox" unique_id=218056786]
 custom_minimum_size = Vector2(280, 56)
