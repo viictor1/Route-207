@@ -8,5 +8,6 @@ func _ready():
 	text = "VAI!"
 	for carro in get_tree().get_nodes_in_group("corredor"):
 		carro.pode_andar = true
+	get_tree().current_scene.get_node("Musica").play()
 	await get_tree().create_timer(0.5, false).timeout
 	hide()
