@@ -94,6 +94,12 @@ func aplica_rampa(duracao: float = 0.75, impulso: float = 140.0):
 	som_pulo.play()
 
 
+func aplica_boost(duracao: float = 1.0, multiplicador: float = 1.4):
+	if caindo_no_rio:
+		return
+	modelo.aplicar_boost(duracao, multiplicador)
+
+
 func aplicar_cor(indice: int) -> void:
 	sprite.texture = CoresCarro.textura(indice)
 

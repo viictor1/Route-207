@@ -10,7 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://cj54rndp0lgqw" path="res://scenes/musica.tscn" id="8_qecdf"]
 [ext_resource type="Script" uid="uid://d1w6msng0622f" path="res://scenes/linha_chegada.gd" id="9_jnra7"]
 [ext_resource type="Script" uid="uid://dednth31qmox7" path="res://scripts/ramp.gd" id="10_qecdf"]
-[ext_resource type="Texture2D" uid="uid://bp0h6gm8mmvxf" path="res://assets/sprites/obstaculos/obstacle_ramp.png" id="11_kci4l"]
+[ext_resource type="Texture2D" path="res://assets/sprites/obstaculos/obstacle_ramp_azul.png" id="11_kci4l"]
+[ext_resource type="PackedScene" path="res://scenes/boost_pad.tscn" id="15_boost"]
 [ext_resource type="Texture2D" uid="uid://bp5t4t5rr23u" path="res://assets/sprites/obstaculos/prop_dangerSign.png" id="12_kci4l"]
 [ext_resource type="Script" uid="uid://cpjls6rtjwn18" path="res://scripts/oil.gd" id="13_nv3t5"]
 [ext_resource type="Texture2D" uid="uid://dk1arl68yemjc" path="res://assets/sprites/obstaculos/obstacle_oil.png" id="14_wt1nl"]
@@ -263,6 +264,16 @@ texture = ExtResource("14_wt1nl")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Oleo4" unique_id=1383358599]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_f2lki")
+
+[node name="BoostPad" parent="." instance=ExtResource("15_boost")]
+position = Vector2(-4446, -3255)
+rotation = -1.5708
+scale = Vector2(1.5, 4.5)
+
+[node name="BoostPad2" parent="." instance=ExtResource("15_boost")]
+position = Vector2(-3797, 3840)
+rotation = 1.6232
+scale = Vector2(1.5, 4.5)
 
 [connection signal="body_entered" from="LinhaChegada" to="LinhaChegada" method="_on_body_entered"]
 
