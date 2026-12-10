@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/boost_pad.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bp0h6gm8mmvxf" path="res://assets/sprites/obstaculos/obstacle_ramp.png" id="2_textura"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boost"]
+size = Vector2(50, 24)
+
+[node name="BoostPad" type="Area2D"]
+script = ExtResource("1_script")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_textura")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_boost")
