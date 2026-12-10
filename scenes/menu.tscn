@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c6xh0wiewc8lu" path="res://assets/sprites/menu/fundo.png" id="2_vjb58"]
 [ext_resource type="Texture2D" uid="uid://cst1rbqasr13b" path="res://assets/sprites/menu/botao.png" id="3_con2f"]
 [ext_resource type="Texture2D" uid="uid://csv7lrvl2rwea" path="res://assets/sprites/menu/botao SELECIONADO.png" id="4_mhnvy"]
+[ext_resource type="Texture2D" uid="uid://cnxisf2s7kd17" path="res://assets/sprites/menu/utfpr_logo.png" id="5_4ytvr"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vjb58"]
 texture = ExtResource("3_con2f")
@@ -34,6 +35,22 @@ corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mhnvy"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_credits_panel"]
+content_margin_left = 36.0
+content_margin_top = 28.0
+content_margin_right = 36.0
+content_margin_bottom = 28.0
+bg_color = Color(0.0862745, 0.0941176, 0.109804, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.921569, 0.941176, 0.968627, 0.35)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [node name="Menu" type="Control" unique_id=181449553]
 layout_mode = 3
 anchors_preset = 15
@@ -58,7 +75,8 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = -300.0
+offset_top = 2.0
+offset_bottom = -251.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -109,8 +127,18 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_vjb58")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_mhnvy")
 theme_override_styles/hover = SubResource("StyleBoxTexture_mhnvy")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_disabled")
-disabled = true
-text = "Corrida (em breve)"
+text = "Corrida"
+
+[node name="CreditsButton" type="Button" parent="Center/MenuBox" unique_id=601915193]
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_vjb58")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_mhnvy")
+theme_override_styles/hover = SubResource("StyleBoxTexture_mhnvy")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mhnvy")
+text = "Créditos"
 
 [node name="QuitButton" type="Button" parent="Center/MenuBox" unique_id=1238912042]
 custom_minimum_size = Vector2(280, 56)
@@ -122,3 +150,70 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_mhnvy")
 theme_override_styles/hover = SubResource("StyleBoxTexture_mhnvy")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_mhnvy")
 text = "Sair"
+
+[node name="CreditsOverlay" type="ColorRect" parent="." unique_id=135163419]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="CreditsOverlay" unique_id=796264519]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CreditsOverlay/CenterContainer" unique_id=469137413]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_credits_panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CreditsOverlay/CenterContainer/PanelContainer" unique_id=1889881597]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="CreditsOverlay/CenterContainer/PanelContainer/VBoxContainer" unique_id=424574353]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.945098, 0.862745, 1)
+theme_override_font_sizes/font_size = 36
+text = "CRÉDITOS"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="CreditsOverlay/CenterContainer/PanelContainer/VBoxContainer" unique_id=1451122999]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
+theme_override_font_sizes/font_size = 20
+text = "Disciplina: Desenvolvimento De Jogos
+Professor: Marcos Silvano Almeida
+UTFPR - Câmpus Campo Mourão
+
+Equipe:
+- André Felipe Baretta
+- Pedro Henrique Saraiva Bornia
+- Victor Henrique Gasparoto de Almeida
+
+2026"
+horizontal_alignment = 1
+
+[node name="CloseButton" type="Button" parent="CreditsOverlay/CenterContainer/PanelContainer/VBoxContainer" unique_id=1081389179]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxTexture_vjb58")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_mhnvy")
+theme_override_styles/hover = SubResource("StyleBoxTexture_mhnvy")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mhnvy")
+text = "Fechar"
+
+[node name="UtfprLogo" type="Sprite2D" parent="." unique_id=218857785]
+position = Vector2(105.00004, 679.00006)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_4ytvr")

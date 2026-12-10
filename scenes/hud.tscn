@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bsebjrxefvwxc"]
 
 [ext_resource type="FontFile" uid="uid://hxxpo6s6ogxh" path="res://assets/sprites/hud/hud_font.png" id="1_font"]
 [ext_resource type="Texture2D" uid="uid://cx16uwiq8vub5" path="res://assets/sprites/hud/icon_flag.png" id="2_flag"]
@@ -7,11 +7,16 @@
 [ext_resource type="Texture2D" uid="uid://j47vnvi6ujkk" path="res://assets/sprites/hud/minimapa/minimap_frame.png" id="5_frame"]
 [ext_resource type="Texture2D" uid="uid://db73reqo63p07" path="res://assets/sprites/hud/minimapa/minimap_track.png" id="6_track"]
 [ext_resource type="Texture2D" uid="uid://b00pt662inogg" path="res://assets/sprites/hud/minimapa/minimap_dot.png" id="7_dot"]
-[ext_resource type="Script" path="res://scripts/minimapa.gd" id="8_minimapa"]
+[ext_resource type="Script" uid="uid://c8j1unmgo2sjq" path="res://scripts/minimapa.gd" id="8_minimapa"]
+[ext_resource type="Script" uid="uid://d1wcl2tnefx3j" path="res://scenes/contagem.gd" id="9_0i1j5"]
+[ext_resource type="AudioStream" uid="uid://cf8sgwrl6rsgl" path="res://assets/sounds/contagem.mp3" id="10_mphia"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="11_hud"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hud/icon_podium.png" id="12_podium"]
 
-[node name="HUD" type="CanvasLayer"]
+[node name="HUD" type="CanvasLayer" unique_id=1793106794]
+script = ExtResource("11_hud")
 
-[node name="CantoDireito" type="VBoxContainer" parent="."]
+[node name="CantoDireito" type="VBoxContainer" parent="." unique_id=1202963479]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -22,12 +27,31 @@ offset_bottom = 16.0
 grow_horizontal = 0
 theme_override_constants/separation = 8
 
-[node name="LinhaVolta" type="HBoxContainer" parent="CantoDireito"]
+[node name="LinhaPosicao" type="HBoxContainer" parent="CantoDireito"]
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 2
 
-[node name="Icone" type="TextureRect" parent="CantoDireito/LinhaVolta"]
+[node name="Icone" type="TextureRect" parent="CantoDireito/LinhaPosicao"]
+texture_filter = 1
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("12_podium")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelPosicao" type="Label" parent="CantoDireito/LinhaPosicao"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+text = "P: 1 / 4"
+vertical_alignment = 1
+
+[node name="LinhaVolta" type="HBoxContainer" parent="CantoDireito" unique_id=200165397]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="Icone" type="TextureRect" parent="CantoDireito/LinhaVolta" unique_id=363219940]
 texture_filter = 1
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
@@ -35,18 +59,18 @@ texture = ExtResource("2_flag")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="LabelVolta" type="Label" parent="CantoDireito/LinhaVolta"]
+[node name="LabelVolta" type="Label" parent="CantoDireito/LinhaVolta" unique_id=632730889]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 text = "V: 0 / 3"
 vertical_alignment = 1
 
-[node name="LinhaTempo" type="HBoxContainer" parent="CantoDireito"]
+[node name="LinhaTempo" type="HBoxContainer" parent="CantoDireito" unique_id=620937256]
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 2
 
-[node name="Icone" type="TextureRect" parent="CantoDireito/LinhaTempo"]
+[node name="Icone" type="TextureRect" parent="CantoDireito/LinhaTempo" unique_id=1772326560]
 texture_filter = 1
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
@@ -54,18 +78,18 @@ texture = ExtResource("3_stopwatch")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="LabelTempo" type="Label" parent="CantoDireito/LinhaTempo"]
+[node name="LabelTempo" type="Label" parent="CantoDireito/LinhaTempo" unique_id=983340658]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 text = "A: 00:00.000"
 vertical_alignment = 1
 
-[node name="LinhaMelhor" type="HBoxContainer" parent="CantoDireito"]
+[node name="LinhaMelhor" type="HBoxContainer" parent="CantoDireito" unique_id=97725092]
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 2
 
-[node name="Icone" type="TextureRect" parent="CantoDireito/LinhaMelhor"]
+[node name="Icone" type="TextureRect" parent="CantoDireito/LinhaMelhor" unique_id=1178757988]
 texture_filter = 1
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
@@ -73,26 +97,23 @@ texture = ExtResource("4_trophy")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="LabelMelhorTempo" type="Label" parent="CantoDireito/LinhaMelhor"]
+[node name="LabelMelhorTempo" type="Label" parent="CantoDireito/LinhaMelhor" unique_id=352527634]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_font")
 text = "MV: 00:00.000"
 vertical_alignment = 1
 
-[node name="Minimapa" type="Control" parent="."]
+[node name="Minimapa" type="Control" parent="." unique_id=1486757852]
 layout_mode = 3
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
+anchors_preset = 0
 offset_left = 16.0
-offset_top = -196.0
+offset_top = 16.0
 offset_right = 292.0
-offset_bottom = -16.0
-grow_vertical = 0
+offset_bottom = 196.0
 mouse_filter = 2
 script = ExtResource("8_minimapa")
 
-[node name="Moldura" type="TextureRect" parent="Minimapa"]
+[node name="Moldura" type="TextureRect" parent="Minimapa" unique_id=1678446945]
 texture_filter = 1
 layout_mode = 0
 offset_right = 276.0
@@ -100,7 +121,7 @@ offset_bottom = 180.0
 texture = ExtResource("5_frame")
 expand_mode = 1
 
-[node name="Pista" type="TextureRect" parent="Minimapa"]
+[node name="Pista" type="TextureRect" parent="Minimapa" unique_id=271131233]
 texture_filter = 1
 layout_mode = 0
 offset_left = 60.0
@@ -110,8 +131,8 @@ offset_bottom = 138.0
 texture = ExtResource("6_track")
 expand_mode = 1
 
-[node name="Ponto" type="TextureRect" parent="Minimapa"]
-self_modulate = Color(1, 0.15, 0.15, 1)
+[node name="Ponto" type="TextureRect" parent="Minimapa" unique_id=1780139330]
+self_modulate = Color(0.2, 0.5, 1, 1)
 texture_filter = 1
 layout_mode = 0
 offset_left = 132.0
@@ -120,3 +141,30 @@ offset_right = 144.0
 offset_bottom = 96.0
 texture = ExtResource("7_dot")
 expand_mode = 1
+
+[node name="Contagem" type="Label" parent="." unique_id=689945568]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -50.0
+offset_right = 100.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+pivot_offset = Vector2(100, 50)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 64
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("9_0i1j5")
+
+[node name="Som" type="AudioStreamPlayer" parent="Contagem" unique_id=2059908190]
+stream = ExtResource("10_mphia")
+volume_db = -20.0
+autoplay = true
+bus = &"Efeitos"

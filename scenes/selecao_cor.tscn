@@ -1,0 +1,113 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scenes/selecao_cor.gd" id="1_cor"]
+[ext_resource type="Texture2D" uid="uid://cst1rbqasr13b" path="res://assets/sprites/menu/botao.png" id="3_botao"]
+[ext_resource type="Texture2D" uid="uid://csv7lrvl2rwea" path="res://assets/sprites/menu/botao SELECIONADO.png" id="4_sel"]
+[ext_resource type="Texture2D" uid="uid://dknrxxlimqogh" path="res://assets/sprites/carros/carro_ciano.png" id="5_carro"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_normal"]
+texture = ExtResource("3_botao")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_destaque"]
+texture = ExtResource("4_sel")
+
+[node name="SelecaoCor" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cor")
+
+[node name="Fundo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14117648, 0.105882354, 0.2, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5)
+theme_override_colors/font_outline_color = Color(0.14117648, 0.105882354, 0.2, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 56
+text = "ESCOLHA SUA COR"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
+theme_override_font_sizes/font_size = 20
+text = "Essa sera a cor do seu carro na pista"
+horizontal_alignment = 1
+
+[node name="Previa" type="TextureRect" parent="Center/Box"]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("5_carro")
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cores" type="HBoxContainer" parent="Center/Box"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="NomeCor" type="Label" parent="Center/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
+theme_override_font_sizes/font_size = 24
+text = "Ciano"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Center/Box"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="Botoes" type="HBoxContainer" parent="Center/Box"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Correr" type="Button" parent="Center/Box/Botoes"]
+custom_minimum_size = Vector2(220, 54)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_destaque")
+theme_override_styles/hover = SubResource("StyleBoxTexture_destaque")
+theme_override_styles/focus = SubResource("StyleBoxTexture_destaque")
+text = "Correr"
+
+[node name="Voltar" type="Button" parent="Center/Box/Botoes"]
+custom_minimum_size = Vector2(220, 54)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_destaque")
+theme_override_styles/hover = SubResource("StyleBoxTexture_destaque")
+theme_override_styles/focus = SubResource("StyleBoxTexture_destaque")
+text = "Voltar"

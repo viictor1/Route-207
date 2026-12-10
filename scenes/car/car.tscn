@@ -1,23 +1,24 @@
 [gd_scene format=3 uid="uid://eogo123encom"]
 
 [ext_resource type="Script" uid="uid://d2u1vurn70qsd" path="res://scenes/car/car.gd" id="1_car"]
-[ext_resource type="Texture2D" uid="uid://dgc4pg7oveh3n" path="res://assets/sprites/carro.png" id="2_carro"]
+[ext_resource type="Texture2D" uid="uid://dknrxxlimqogh" path="res://assets/sprites/carros/carro_ciano.png" id="2_carro"]
 [ext_resource type="Script" uid="uid://d2ndig7sl0vsr" path="res://scripts/car_model.gd" id="3_model"]
 [ext_resource type="AudioStream" uid="uid://cnrdwldtv5ef2" path="res://assets/sounds/motor.ogg" id="4_x7uf8"]
-
-[sub_resource type="Resource" id="CarModel_default"]
-resource_local_to_scene = true
-script = ExtResource("3_model")
+[ext_resource type="AudioStream" uid="uid://3mpnkbs3lufd" path="res://assets/sounds/splash.wav" id="5_splash"]
+[ext_resource type="AudioStream" uid="uid://darbnx15g3cvy" path="res://assets/sounds/grama_8bit.wav" id="6_grama"]
+[ext_resource type="AudioStream" uid="uid://ch202dtfj6gbr" path="res://assets/sounds/brita_8bit.wav" id="7_brita"]
+[ext_resource type="AudioStream" uid="uid://4d45axe7yxnx" path="res://assets/sounds/derrapagem_8bit.wav" id="8_derrapagem"]
+[ext_resource type="AudioStream" path="res://assets/sounds/pulo_8bit.wav" id="9_pulo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(78, 34)
 
 [node name="Car" type="CharacterBody2D" unique_id=2060131319]
 z_index = 5
-collision_mask = 4
+collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_car")
-model = SubResource("CarModel_default")
+tempo_respawn_rio = 2.2
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=198961405]
 texture = ExtResource("2_carro")
@@ -31,3 +32,62 @@ volume_db = -10.0
 pitch_scale = 0.7
 autoplay = true
 bus = &"Efeitos"
+
+[node name="SomAgua" type="AudioStreamPlayer2D" parent="." unique_id=1948273615]
+stream = ExtResource("5_splash")
+volume_db = -6.0
+bus = &"Efeitos"
+
+[node name="SplashParticulas" type="CPUParticles2D" parent="." unique_id=1948273616]
+emitting = false
+amount = 28
+lifetime = 0.65
+one_shot = true
+explosiveness = 0.9
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 90.0
+initial_velocity_max = 260.0
+damping_min = 180.0
+damping_max = 280.0
+scale_amount_min = 6.0
+scale_amount_max = 14.0
+color = Color(0.7, 0.9, 1, 0.9)
+
+[node name="SomGrama" type="AudioStreamPlayer2D" parent="." unique_id=1948273617]
+stream = ExtResource("6_grama")
+volume_db = -22.0
+bus = &"Efeitos"
+
+[node name="SomBrita" type="AudioStreamPlayer2D" parent="." unique_id=1948273619]
+stream = ExtResource("7_brita")
+volume_db = -22.0
+bus = &"Efeitos"
+
+[node name="SomDerrapagem" type="AudioStreamPlayer2D" parent="." unique_id=1948273620]
+stream = ExtResource("8_derrapagem")
+volume_db = -24.0
+bus = &"Efeitos"
+
+[node name="SomPulo" type="AudioStreamPlayer2D" parent="." unique_id=1948273621]
+stream = ExtResource("9_pulo")
+volume_db = -8.0
+bus = &"Efeitos"
+
+[node name="ParticulasTerreno" type="CPUParticles2D" parent="." unique_id=1948273618]
+position = Vector2(-30, 0)
+emitting = false
+amount = 18
+lifetime = 0.35
+emission_shape = 3
+emission_rect_extents = Vector2(6, 15)
+direction = Vector2(-1, 0)
+spread = 35.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 110.0
+damping_min = 120.0
+damping_max = 200.0
+scale_amount_min = 2.5
+scale_amount_max = 4.5
+color = Color(0.180392, 0.321569, 0.109804, 1)

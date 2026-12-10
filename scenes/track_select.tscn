@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dylg02wr4wfs8" path="res://scenes/track_select.gd" id="1_track"]
 [ext_resource type="Texture2D" uid="uid://c6xh0wiewc8lu" path="res://assets/sprites/menu/fundo.png" id="2_wkigi"]
+[ext_resource type="Texture2D" uid="uid://cnxisf2s7kd17" path="res://assets/sprites/menu/utfpr_logo.png" id="3_6tua7"]
 [ext_resource type="Texture2D" uid="uid://cst1rbqasr13b" path="res://assets/sprites/menu/botao.png" id="3_53twu"]
 [ext_resource type="Texture2D" uid="uid://csv7lrvl2rwea" path="res://assets/sprites/menu/botao SELECIONADO.png" id="4_6tua7"]
 
@@ -49,12 +50,18 @@ offset_right = 1280.0
 offset_bottom = 720.0
 texture = ExtResource("2_wkigi")
 
+[node name="UtfprLogo" type="Sprite2D" parent="TextureRect" unique_id=367486633]
+position = Vector2(105.00004, 679.00006)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_6tua7")
+
 [node name="Center" type="CenterContainer" parent="." unique_id=716754378]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = -300.0
+offset_right = -3.0
+offset_bottom = -238.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -85,7 +92,13 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 
-[node name="Track1Button" type="Button" parent="Center/MenuBox" unique_id=638952793]
+[node name="TrackGrid" type="GridContainer" parent="Center/MenuBox" unique_id=988063699]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="Track1Button" type="Button" parent="Center/MenuBox/TrackGrid" unique_id=638952793]
 custom_minimum_size = Vector2(280, 56)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
@@ -96,7 +109,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_g3eks")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_v86rl")
 text = "Pista 1 - EUA"
 
-[node name="Track2Button" type="Button" parent="Center/MenuBox" unique_id=677321091]
+[node name="Track2Button" type="Button" parent="Center/MenuBox/TrackGrid" unique_id=677321091]
 custom_minimum_size = Vector2(280, 56)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
@@ -105,11 +118,34 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxTexture_13sgg")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ufwb2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_70i5f")
-text = "Pista 1 com obstáculos - EUA"
+text = "Pista 1b - EUA"
+
+[node name="Track3Button" type="Button" parent="Center/MenuBox/TrackGrid" unique_id=560894544]
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
+theme_override_colors/font_disabled_color = Color(0.4, 0.427451, 0.478431, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_13sgg")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ufwb2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_70i5f")
+text = "Pista 2 - Inglaterra"
+
+[node name="Track4Button" type="Button" parent="Center/MenuBox/TrackGrid" unique_id=443934656]
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
+theme_override_colors/font_disabled_color = Color(0.4, 0.427451, 0.478431, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_13sgg")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ufwb2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_70i5f")
+text = "Pista 3 - Brasil"
 
 [node name="BackButton" type="Button" parent="Center/MenuBox" unique_id=218056786]
 custom_minimum_size = Vector2(280, 56)
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxTexture_6cdou")
