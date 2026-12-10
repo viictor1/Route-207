@@ -38,6 +38,8 @@ var tempo_oleo: float = 0.0
 var tempo_no_ar: float = 0.0
 var duracao_salto: float = 0.75
 var sentido_giro_oleo: float = 1.0
+var tempo_boost: float = 0.0
+var forca_boost: float = 1.4
 
 
 func aplicar_oleo(duracao: float = 1.3):
@@ -54,6 +56,13 @@ func aplicar_rampa(duracao: float = 0.75, impulso: float = 140.0):
 	tempo_no_ar = duracao
 	tempo_oleo = 0.0
 	velocidade += Vector2.RIGHT.rotated(angulo) * impulso
+
+
+func aplicar_boost(duracao: float = 1.0, multiplicador: float = 1.4):
+	if tempo_no_ar > 0.0:
+		return
+	tempo_boost = duracao
+	forca_boost = multiplicador
 
 
 func atualizar_fisica(acelerador: float, entrada_direcao: float, freio_mao: bool, delta: float):
@@ -84,6 +93,10 @@ func atualizar_fisica(acelerador: float, entrada_direcao: float, freio_mao: bool
 		vel_frontal = move_toward(vel_frontal, 0.0, forca_freio_mao * delta)
 
 	var vel_maxima_efetiva := velocidade_maxima * multiplicador_superficie
+	if tempo_boost > 0.0:
+		tempo_boost = maxf(tempo_boost - delta, 0.0)
+		vel_maxima_efetiva *= forca_boost
+		vel_frontal = move_toward(vel_frontal, vel_maxima_efetiva, aceleracao * 4.0 * delta)
 	if vel_frontal > vel_maxima_efetiva:
 		vel_frontal = move_toward(vel_frontal, vel_maxima_efetiva, desaceleracao_fora_pista * delta)
 	else:
