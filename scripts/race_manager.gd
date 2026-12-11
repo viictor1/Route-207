@@ -7,13 +7,9 @@ extends Node2D
 @export var waypoints: PackedVector2Array
 @export var distancia_grid: float = 76.0
 @export var largura_grid: float = 96.0
-# Lado da segunda fileira pintada no mapa: 1 fica a direita do carro, -1 a
-# esquerda.
 @export var lado_grid: float = 1.0
 
-# Ordem das cores dos rivais, como indices de CoresCarro. O jogador nunca
-# recebe a mesma cor que escolheu: ela e filtrada antes da distribuicao.
-const CORES_RIVAIS: Array[int] = [1, 2, 6, 3, 5, 4]  # verde, amarelo, roxo, laranja, rosa, vermelho
+const CORES_RIVAIS: Array[int] = [1, 2, 6, 3, 5, 4]
 
 var _rivais: Array[Car] = []
 var _linha_posicao: Control
@@ -35,15 +31,11 @@ func _ready() -> void:
 
 
 func _carregar_caminho() -> void:
-	# O caminho e um Path2D editavel na cena (CaminhoRivais). Se nao existir,
-	# waypoints pode ser preenchido a mao no Inspetor como antes.
 	if caminho == null:
 		caminho = get_parent().get_node_or_null("CaminhoRivais") as Path2D
 	if caminho == null or caminho.curve == null:
 		return
 	var pontos := caminho.curve.get_baked_points()
-	# A curva e fechada repetindo o primeiro ponto; remove a copia para o
-	# indice nao voltar para o mesmo lugar no inicio da volta.
 	if pontos.size() > 2 and pontos[0].distance_to(pontos[pontos.size() - 1]) < 1.0:
 		pontos.remove_at(pontos.size() - 1)
 	if pontos.size() < 2:
@@ -64,7 +56,6 @@ func _criar_rivais() -> void:
 		return
 
 	var cores := _cores_dos_rivais()
-	# Grid atras do jogador, no sentido em que o carro dele esta apontando.
 	var frente := Vector2.RIGHT.rotated(jogador.rotation)
 	var lateral := frente.orthogonal()
 	for i in quantidade_rivais:
@@ -74,8 +65,6 @@ func _criar_rivais() -> void:
 		rival.eh_jogador = false
 		rival.mascara_superficie = jogador.mascara_superficie
 		rival.mapa_sprite = jogador.mapa_sprite
-		# Vagas pintadas no mapa: 76 entre uma vaga e a seguinte, fileiras
-		# alternadas a 96 para o lado da linha do jogador.
 		rival.position = jogador.position - frente * distancia_grid * (i + 1) \
 			- lateral * (largura_grid * lado_grid if i % 2 == 0 else 0.0)
 		rival.rotation = jogador.rotation
@@ -93,7 +82,6 @@ func _cores_dos_rivais() -> Array[int]:
 	for cor in CORES_RIVAIS:
 		if cor != GameState.cor_jogador:
 			disponiveis.append(cor)
-	# Se a paleta tiver menos cores que rivais, completa com as que sobrarem.
 	for i in CoresCarro.total():
 		if disponiveis.size() >= quantidade_rivais:
 			break
@@ -139,8 +127,6 @@ func _progresso(carro: Car) -> float:
 
 	if not _ultimo_indice.has(carro):
 		_ultimo_indice[carro] = indice
-		# Carros que largam logo atras da linha (final da curva) comecam em -1
-		# para que cruzar o waypoint 0 na largada alinhe todos na volta 0.
 		_voltas_progresso[carro] = -1 if indice > n * 3 / 4 else 0
 	else:
 		var anterior: int = _ultimo_indice[carro]
