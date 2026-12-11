@@ -112,7 +112,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxTexture_n87rw")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_5d2l8")
 theme_override_styles/hover = SubResource("StyleBoxTexture_kukqi")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_kukqi")
+theme_override_styles/focus = SubResource("StyleBoxTexture_kukqi")
 text = "Continuar"
 
 [node name="MainMenuButton" type="Button" parent="Center/MenuBox" unique_id=521353647]
@@ -123,6 +123,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxTexture_7l7mv")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_v4r4p")
 theme_override_styles/hover = SubResource("StyleBoxTexture_1s2dm")
+theme_override_styles/focus = SubResource("StyleBoxTexture_1s2dm")
 text = "Menu Principal"
 
 [node name="QuitButton" type="Button" parent="Center/MenuBox" unique_id=2097814717]
@@ -133,4 +134,5 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxTexture_88e76")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_knqa7")
 theme_override_styles/hover = SubResource("StyleBoxTexture_71k7c")
+theme_override_styles/focus = SubResource("StyleBoxTexture_71k7c")
 text = "Sair"
