@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://dednth31qmox7" path="res://scripts/ramp.gd" id="10_qecdf"]
 [ext_resource type="Texture2D" path="res://assets/sprites/obstaculos/obstacle_ramp_azul.png" id="11_kci4l"]
 [ext_resource type="PackedScene" path="res://scenes/boost_pad.tscn" id="15_boost"]
+[ext_resource type="AudioStream" path="res://assets/sounds/musica_brasil.wav" id="16_musica"]
 [ext_resource type="Texture2D" uid="uid://bp5t4t5rr23u" path="res://assets/sprites/obstaculos/prop_dangerSign.png" id="12_kci4l"]
 [ext_resource type="Script" uid="uid://cpjls6rtjwn18" path="res://scripts/oil.gd" id="13_nv3t5"]
 [ext_resource type="Texture2D" uid="uid://dk1arl68yemjc" path="res://assets/sprites/obstaculos/obstacle_oil.png" id="14_wt1nl"]
@@ -77,6 +78,8 @@ stretch_mode = 5
 [node name="PauseMenu" parent="." unique_id=1104563387 instance=ExtResource("7_1gq6s")]
 
 [node name="Musica" parent="." unique_id=1687510384 instance=ExtResource("8_qecdf")]
+stream = ExtResource("16_musica")
+volume_db = -6.0
 
 [node name="LinhaChegada" type="Area2D" parent="." unique_id=1115640349 node_paths=PackedStringArray("label_volta", "label_tempo", "label_melhor", "checkpoints")]
 position = Vector2(-5657, -3193)
