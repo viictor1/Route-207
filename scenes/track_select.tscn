@@ -117,6 +117,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxTexture_13sgg")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ufwb2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_70i5f")
+theme_override_styles/focus = SubResource("StyleBoxTexture_70i5f")
 text = "Pista 1 - EUA"
 icon = ExtResource("50_eua")
 
@@ -129,6 +130,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxTexture_13sgg")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ufwb2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_70i5f")
+theme_override_styles/focus = SubResource("StyleBoxTexture_70i5f")
 text = "Pista 2 - Inglaterra"
 icon = ExtResource("50_inglaterra")
 
@@ -141,6 +143,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxTexture_13sgg")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ufwb2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_70i5f")
+theme_override_styles/focus = SubResource("StyleBoxTexture_70i5f")
 text = "Pista 3 - Brasil"
 icon = ExtResource("50_brasil")
 
@@ -153,6 +156,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxTexture_13sgg")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ufwb2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_70i5f")
+theme_override_styles/focus = SubResource("StyleBoxTexture_70i5f")
 text = "Pista 4 - China"
 icon = ExtResource("50_china")
 
@@ -165,4 +169,5 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxTexture_6cdou")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_i42df")
 theme_override_styles/hover = SubResource("StyleBoxTexture_7jp70")
+theme_override_styles/focus = SubResource("StyleBoxTexture_7jp70")
 text = "Voltar"

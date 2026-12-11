@@ -61,8 +61,6 @@ func obter_controles(delta: float) -> Dictionary:
 
 	var vizinho := _indice_mais_proximo()
 	if vizinho != indice:
-		# A volta so conta depois de passar da metade da pista; assim a
-		# posicao no grid atras da linha nao gera uma volta falsa.
 		if vizinho >= waypoints.size() / 2 and indice < waypoints.size() / 2:
 			_volta_em_curso = true
 		if _volta_em_curso and indice > waypoints.size() * 3 / 4 and vizinho < waypoints.size() / 4:
@@ -77,7 +75,6 @@ func obter_controles(delta: float) -> Dictionary:
 		direcao_segmento = Vector2.RIGHT
 	var lateral := Vector2(-direcao_segmento.y, direcao_segmento.x)
 
-	# Quanto mais fechada a curva a frente, menor a velocidade alvo.
 	var curva := clampf(_curvatura_a_frente() / deg_to_rad(95.0), 0.0, 1.0)
 	var alvo_velocidade := lerpf(velocidade_alvo, velocidade_curva, curva)
 
@@ -92,7 +89,6 @@ func obter_controles(delta: float) -> Dictionary:
 				var direita := frente.orthogonal()
 				alvo_offset = linha_offset + (55.0 if rel.dot(direita) > 0.0 else -55.0)
 				break
-	# Nas curvas volta para o centro da pista em vez de raspar a parede.
 	alvo_offset *= 1.0 - 0.7 * curva
 	alvo_offset = clampf(alvo_offset, -offset_maximo, offset_maximo)
 	offset_dinamico = move_toward(offset_dinamico, alvo_offset, 200.0 * delta)

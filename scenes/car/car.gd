@@ -6,10 +6,10 @@ const GRUPO := &"player"
 const GRUPO_RESPAWN_RIO := &"respawn_rio"
 
 const RODAS_CARRO: Array[Vector2] = [
-	Vector2(36.0, -15.0),  # Dianteira esquerda
-	Vector2(36.0, 15.0),   # Dianteira direita
-	Vector2(-36.0, -15.0), # Traseira esquerda
-	Vector2(-36.0, 15.0)   # Traseira direita
+	Vector2(36.0, -15.0),
+	Vector2(36.0, 15.0),
+	Vector2(-36.0, -15.0),
+	Vector2(-36.0, 15.0)
 ]
 
 const MULT_ASFALTO: float = 1.0
@@ -130,6 +130,10 @@ func _physics_process(delta: float):
 		acelerador = Input.get_axis("brake", "throttle")
 		direcao = Input.get_axis("steer_left", "steer_right")
 		freio_mao = Input.is_action_pressed("handbrake")
+		var stick := Vector2(Input.get_joy_axis(0, JOY_AXIS_LEFT_X), Input.get_joy_axis(0, JOY_AXIS_LEFT_Y))
+		if stick.length() > 0.25 and not Input.is_action_pressed("brake"):
+			acelerador = minf(stick.length(), 1.0)
+			direcao = clampf(angle_difference(modelo.angulo, stick.angle()) * 2.0, -1.0, 1.0)
 
 	modelo.atualizar_fisica(acelerador, direcao, freio_mao, delta)
 
@@ -145,8 +149,6 @@ func _physics_process(delta: float):
 		var normal := colisao.get_normal()
 		var corpo := colisao.get_collider()
 		if corpo is Car:
-			# Um contato entre dois carros pode gerar varios pontos; resolve
-			# o par uma vez por frame para nao multiplicar o empurrao.
 			if not resolveu_carro:
 				resolveu_carro = true
 				_resolver_colisao_carro(corpo as Car, normal)
@@ -167,14 +169,10 @@ func _resolver_colisao_carro(outro: Car, normal: Vector2) -> void:
 	if aproximacao >= 0.0:
 		return
 
-	# So um dos dois carros resolve o par; senao a resposta seria aplicada
-	# duas vezes (um freava e o outro acelerava sozinho).
 	if get_instance_id() > outro.get_instance_id():
 		return
 
 	var impacto := -aproximacao
-	# Reparte a perda de velocidade de aproximacao entre os dois: o de tras
-	# perde, o da frente ganha, e os dois raspam em vez de parar de vez.
 	var troca := impacto * 0.3
 	modelo.velocidade += normal * troca
 	outro.modelo.velocidade -= normal * troca
@@ -183,7 +181,6 @@ func _resolver_colisao_carro(outro: Car, normal: Vector2) -> void:
 		_tempo_contato = 0.18
 		colidiu_com_carro.emit(outro, impacto)
 
-		# Descola os carros lateralmente para nao ficarem grudados.
 		var tangente := normal.orthogonal()
 		var afastar := global_position - outro.global_position
 		var lado := signf(afastar.dot(tangente))
@@ -206,13 +203,13 @@ func atualizar_terreno():
 			soma_mult += MULT_ASFALTO
 		elif _e_agua(cor):
 			soma_mult += MULT_AREIA
-		elif cor.r > 0.6 and cor.g > 0.6: # Areia
+		elif cor.r > 0.6 and cor.g > 0.6:
 			soma_mult += MULT_AREIA
 			rodas_areia += 1
-		elif cor.g > 0.45 and cor.r < 0.35 and cor.g > cor.b * 1.4: # Grama
+		elif cor.g > 0.45 and cor.r < 0.35 and cor.g > cor.b * 1.4:
 			soma_mult += MULT_GRAMA
 			rodas_grama += 1
-		else: # Asfalto
+		else:
 			soma_mult += MULT_ASFALTO
 
 	modelo.multiplicador_superficie = soma_mult / float(RODAS_CARRO.size())
