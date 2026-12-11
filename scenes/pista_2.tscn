@@ -46,11 +46,11 @@ texture = ExtResource("1_onnsb")
 metadata/_edit_lock_ = true
 
 [node name="Car" parent="." unique_id=232103198 instance=ExtResource("2_kshyt")]
-position = Vector2(-666, 560)
+position = Vector2(-615, 570)
 metadata/_edit_lock_ = true
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1930401467]
-position = Vector2(-666, 560)
+position = Vector2(-590, 570)
 zoom = Vector2(0.82, 0.82)
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0

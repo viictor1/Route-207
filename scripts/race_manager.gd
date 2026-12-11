@@ -7,6 +7,9 @@ extends Node2D
 @export var waypoints: PackedVector2Array
 @export var distancia_grid: float = 76.0
 @export var largura_grid: float = 96.0
+# Lado da segunda fileira pintada no mapa: 1 fica a direita do carro, -1 a
+# esquerda.
+@export var lado_grid: float = 1.0
 
 # Ordem das cores dos rivais, como indices de CoresCarro. O jogador nunca
 # recebe a mesma cor que escolheu: ela e filtrada antes da distribuicao.
@@ -74,7 +77,7 @@ func _criar_rivais() -> void:
 		# Vagas pintadas no mapa: 76 entre uma vaga e a seguinte, fileiras
 		# alternadas a 96 para o lado da linha do jogador.
 		rival.position = jogador.position - frente * distancia_grid * (i + 1) \
-			- lateral * (largura_grid if i % 2 == 0 else 0.0)
+			- lateral * (largura_grid * lado_grid if i % 2 == 0 else 0.0)
 		rival.rotation = jogador.rotation
 		var ai := rival.get_node_or_null("AIController") as AIController
 		if ai != null:

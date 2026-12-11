@@ -55,14 +55,14 @@ scale = Vector2(1.9, 1.9)
 texture = ExtResource("1_53mr1")
 
 [node name="Car" parent="." unique_id=2060131319 node_paths=PackedStringArray("mapa_sprite") instance=ExtResource("2_djeou")]
-position = Vector2(-5487, -3146)
+position = Vector2(-5539, -3145)
 rotation = 3.1415927
 modelo = SubResource("Resource_vuvys")
 mapa_sprite = NodePath("../Sprite2D")
 mascara_superficie = ExtResource("3_vaioa")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=968473067]
-position = Vector2(-5487, -3146)
+position = Vector2(-5577, -3176)
 zoom = Vector2(0.82, 0.82)
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0
