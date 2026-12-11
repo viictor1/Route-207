@@ -6,10 +6,10 @@ const GRUPO := &"player"
 const GRUPO_RESPAWN_RIO := &"respawn_rio"
 
 const RODAS_CARRO: Array[Vector2] = [
-	Vector2(36.0, -15.0),
-	Vector2(36.0, 15.0),
-	Vector2(-36.0, -15.0),
-	Vector2(-36.0, 15.0)
+	Vector2(36.0, -15.0),  # Dianteira esquerda
+	Vector2(36.0, 15.0),   # Dianteira direita
+	Vector2(-36.0, -15.0), # Traseira esquerda
+	Vector2(-36.0, 15.0)   # Traseira direita
 ]
 
 const MULT_ASFALTO: float = 1.0
@@ -204,13 +204,13 @@ func atualizar_terreno():
 			soma_mult += MULT_ASFALTO
 		elif _e_agua(cor):
 			soma_mult += MULT_AREIA
-		elif cor.r > 0.6 and cor.g > 0.6:
+		elif cor.r > 0.6 and cor.g > 0.6: # Areia
 			soma_mult += MULT_AREIA
 			rodas_areia += 1
-		elif cor.g > 0.45 and cor.r < 0.35 and cor.g > cor.b * 1.4:
+		elif cor.g > 0.45 and cor.r < 0.35 and cor.g > cor.b * 1.4: # Grama
 			soma_mult += MULT_GRAMA
 			rodas_grama += 1
-		else:
+		else: # Asfalto
 			soma_mult += MULT_ASFALTO
 
 	modelo.multiplicador_superficie = soma_mult / float(RODAS_CARRO.size())

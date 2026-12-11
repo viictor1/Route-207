@@ -9,7 +9,7 @@ extends Node2D
 @export var largura_grid: float = 96.0
 @export var lado_grid: float = 1.0
 
-const CORES_RIVAIS: Array[int] = [1, 2, 6, 3, 5, 4]
+const CORES_RIVAIS: Array[int] = [1, 2, 6, 3, 5, 4]  # verde, amarelo, roxo, laranja, rosa, vermelho
 
 var _rivais: Array[Car] = []
 var _linha_posicao: Control
