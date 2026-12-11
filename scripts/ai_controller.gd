@@ -3,8 +3,8 @@ extends Node
 
 @export var waypoints: PackedVector2Array
 @export var linha_offset: float = 0.0
-@export var velocidade_alvo: float = 750.0
-@export var velocidade_curva: float = 620.0
+@export var velocidade_alvo: float = 890.0
+@export var velocidade_curva: float = 740.0
 @export var passos_olhar: int = 5
 @export var ganho_direcao: float = 2.2
 @export var distancia_ultrapassagem: float = 280.0

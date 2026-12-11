@@ -69,6 +69,8 @@ func _criar_rivais() -> void:
 		if rival == null:
 			continue
 		rival.eh_jogador = false
+		rival.mascara_superficie = jogador.mascara_superficie
+		rival.mapa_sprite = jogador.mapa_sprite
 		# Vagas pintadas no mapa: 76 entre uma vaga e a seguinte, fileiras
 		# alternadas a 96 para o lado da linha do jogador.
 		rival.position = jogador.position - frente * distancia_grid * (i + 1) \
