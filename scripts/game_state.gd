@@ -29,5 +29,4 @@ func _carregar() -> void:
 	if config.has_section_key("jogo", "cor_jogador"):
 		cor_jogador = clampi(int(config.get_value("jogo", "cor_jogador", 0)), 0, CoresCarro.total() - 1)
 	elif config.has_section_key("jogo", "matiz_jogador"):
-		# Config antigo (tint por shader): converte para a cor equivalente.
 		cor_jogador = CoresCarro.indice_de_matiz_antiga(float(config.get_value("jogo", "matiz_jogador", 0.0)))
