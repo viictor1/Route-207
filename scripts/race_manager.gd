@@ -7,7 +7,7 @@ extends Node2D
 @export var waypoints: PackedVector2Array
 @export var distancia_grid: float = 110.0
 
-const CORES_RIVAIS: Array[int] = [1, 2, 6, 3, 5, 4]
+const CORES_RIVAIS: Array[int] = [1, 2, 6, 3, 5, 4]  # verde, amarelo, roxo, laranja, rosa, vermelho
 
 var _rivais: Array[Car] = []
 var _linha_posicao: Control
