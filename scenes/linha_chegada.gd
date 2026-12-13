@@ -67,7 +67,7 @@ func _on_body_entered(body: Node2D):
 	atualizar_label_volta()
 	proximo_checkpoint = 0
 
-	if voltas >= total_voltas:
+	if GameState.modo_corrida and voltas >= total_voltas:
 		_terminar_corrida()
 
 
@@ -98,7 +98,10 @@ func _terminar_corrida():
 
 
 func atualizar_label_volta():
-	label_volta.text = "V: %d / %d" % [voltas, total_voltas]
+	if GameState.modo_corrida:
+		label_volta.text = "V: %d / %d" % [mini(voltas + 1, total_voltas), total_voltas]
+	else:
+		label_volta.text = "V: %d" % (voltas + 1)
 
 
 func formatar(tempo: float) -> String:
