@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/fim_corrida.gd" id="1_fim"]
+[ext_resource type="Texture2D" uid="uid://ckkp5t83mt528" path="res://assets/sprites/hud/icon_trophy.png" id="2_trophy"]
+[ext_resource type="Texture2D" uid="uid://cst1rbqasr13b" path="res://assets/sprites/menu/botao.png" id="3_normal"]
+[ext_resource type="Texture2D" uid="uid://csv7lrvl2rwea" path="res://assets/sprites/menu/botao SELECIONADO.png" id="4_focus"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_normal"]
+texture = ExtResource("3_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_foco"]
+texture = ExtResource("4_focus")
+
+[node name="FimCorrida" type="CanvasLayer"]
+process_mode = 3
+layer = 110
+visible = false
+script = ExtResource("1_fim")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.08, 0.72)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Center/MenuBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5)
+theme_override_colors/font_outline_color = Color(0.14117648, 0.105882354, 0.2, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 64
+text = "CORRIDA FINALIZADA"
+horizontal_alignment = 1
+
+[node name="Espaco" type="Control" parent="Center/MenuBox"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="LinhaPosicao" type="HBoxContainer" parent="Center/MenuBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Icone" type="TextureRect" parent="Center/MenuBox/LinhaPosicao"]
+texture_filter = 1
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("2_trophy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelPosicao" type="Label" parent="Center/MenuBox/LinhaPosicao"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94509804, 0.8627451, 1)
+theme_override_colors/font_outline_color = Color(0.14117648, 0.105882354, 0.2, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "1º lugar"
+vertical_alignment = 1
+
+[node name="LabelTempo" type="Label" parent="Center/MenuBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
+theme_override_font_sizes/font_size = 28
+text = "Tempo total: 00:00.000"
+horizontal_alignment = 1
+
+[node name="LabelMelhor" type="Label" parent="Center/MenuBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
+theme_override_font_sizes/font_size = 28
+text = "Melhor volta: 00:00.000"
+horizontal_alignment = 1
+
+[node name="Espaco2" type="Control" parent="Center/MenuBox"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="CorrerDeNovo" type="Button" parent="Center/MenuBox"]
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_foco")
+theme_override_styles/hover = SubResource("StyleBoxTexture_foco")
+theme_override_styles/focus = SubResource("StyleBoxTexture_foco")
+text = "Correr de novo"
+
+[node name="EscolherPista" type="Button" parent="Center/MenuBox"]
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_foco")
+theme_override_styles/hover = SubResource("StyleBoxTexture_foco")
+theme_override_styles/focus = SubResource("StyleBoxTexture_foco")
+text = "Escolher pista"
+
+[node name="MenuPrincipal" type="Button" parent="Center/MenuBox"]
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.941176, 0.968627, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_foco")
+theme_override_styles/hover = SubResource("StyleBoxTexture_foco")
+theme_override_styles/focus = SubResource("StyleBoxTexture_foco")
+text = "Menu principal"
