@@ -21,7 +21,7 @@ func _ready() -> void:
 		botao.icon = CoresCarro.textura(i)
 		botao.expand_icon = true
 		botao.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		botao.pressed.connect(_selecionar.bind(i))
+		botao.pressed.connect(_escolher.bind(i))
 		botao.focus_entered.connect(_selecionar.bind(i))
 		_cores_box.add_child(botao)
 		_botoes.append(botao)
@@ -52,6 +52,11 @@ func _selecionar(indice: int) -> void:
 		_botoes[i].add_theme_stylebox_override("hover", _estilo(i, true))
 		_botoes[i].add_theme_stylebox_override("pressed", _estilo(i, true))
 		_botoes[i].add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+
+
+func _escolher(indice: int) -> void:
+	_selecionar(indice)
+	_correr.grab_focus()
 
 
 func _estilo(indice: int, selecionada: bool) -> StyleBoxFlat:

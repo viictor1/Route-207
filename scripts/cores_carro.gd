@@ -1,9 +1,6 @@
 class_name CoresCarro
 extends RefCounted
 
-## Paleta unica dos carros. Cada cor e um modelo desenhado a mao em
-## assets/sprites/carros/. "cor_hex" e a cor dominante da lataria, usada
-## nos swatches da tela e no ponto do minimapa.
 
 const CORES: Array[Dictionary] = [
 	{"nome": "Ciano", "textura": preload("res://assets/sprites/carros/carro_ciano.png"), "cor_hex": "5fcde4"},
@@ -15,8 +12,6 @@ const CORES: Array[Dictionary] = [
 	{"nome": "Roxo", "textura": preload("res://assets/sprites/carros/carro_roxo.png"), "cor_hex": "ae40d5"},
 ]
 
-# Valores de matiz da versao antiga (tint por shader), na mesma ordem acima.
-# Servem apenas para migrar o config.cfg que ja estava salvo.
 const MATIZES_ANTIGAS: Array[float] = [0.0, -0.19, -0.36, -0.44, 0.48, 0.34, 0.26]
 
 

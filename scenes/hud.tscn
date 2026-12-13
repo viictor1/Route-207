@@ -166,5 +166,4 @@ script = ExtResource("9_0i1j5")
 [node name="Som" type="AudioStreamPlayer" parent="Contagem" unique_id=2059908190]
 stream = ExtResource("10_mphia")
 volume_db = -20.0
-autoplay = true
 bus = &"Efeitos"
