@@ -16,7 +16,8 @@ script = ExtResource("3_model")
 velocidade_maxima = 1150.0
 aceleracao = 750.0
 desaceleracao_fora_pista = 850.0
-reducao_curva_alta_vel = 0.45
+reducao_curva_alta_vel = 0.25
+suavizacao_direcao = 15.0
 aderencia = 13.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
