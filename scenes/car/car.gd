@@ -98,6 +98,7 @@ func aplica_boost(duracao: float = 1.0, multiplicador: float = 1.4):
 	if caindo_no_rio:
 		return
 	modelo.aplicar_boost(duracao, multiplicador)
+	som_pulo.play()
 
 
 func aplicar_cor(indice: int) -> void:
@@ -131,7 +132,7 @@ func _physics_process(delta: float):
 		direcao = Input.get_axis("steer_left", "steer_right")
 		freio_mao = Input.is_action_pressed("handbrake")
 		var stick := Vector2(Input.get_joy_axis(0, JOY_AXIS_LEFT_X), Input.get_joy_axis(0, JOY_AXIS_LEFT_Y))
-		if stick.length() > 0.25 and not Input.is_action_pressed("brake"):
+		if stick.length() > 0.25:
 			acelerador = minf(stick.length(), 1.0)
 			direcao = clampf(angle_difference(modelo.angulo, stick.angle()) * 2.0, -1.0, 1.0)
 

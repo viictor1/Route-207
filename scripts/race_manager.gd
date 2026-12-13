@@ -5,7 +5,9 @@ extends Node2D
 @export var quantidade_rivais: int = 3
 @export var caminho: Path2D
 @export var waypoints: PackedVector2Array
-@export var distancia_grid: float = 110.0
+@export var distancia_grid: float = 76.0
+@export var largura_grid: float = 96.0
+@export var lado_grid: float = 1.0
 
 const CORES_RIVAIS: Array[int] = [1, 2, 6, 3, 5, 4]  # verde, amarelo, roxo, laranja, rosa, vermelho
 
@@ -54,15 +56,18 @@ func _criar_rivais() -> void:
 		return
 
 	var cores := _cores_dos_rivais()
+	var frente := Vector2.RIGHT.rotated(jogador.rotation)
+	var lateral := frente.orthogonal()
 	for i in quantidade_rivais:
 		var rival := cena_rival.instantiate() as Car
 		if rival == null:
 			continue
 		rival.eh_jogador = false
-		rival.position = jogador.position + Vector2(
-			-distancia_grid * (i + 1),
-			60.0 if i % 2 == 1 else 0.0
-		)
+		rival.mascara_superficie = jogador.mascara_superficie
+		rival.mapa_sprite = jogador.mapa_sprite
+		rival.position = jogador.position - frente * distancia_grid * (i + 1) \
+			- lateral * (largura_grid * lado_grid if i % 2 == 0 else 0.0)
+		rival.rotation = jogador.rotation
 		var ai := rival.get_node_or_null("AIController") as AIController
 		if ai != null:
 			ai.waypoints = waypoints
