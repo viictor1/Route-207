@@ -4,7 +4,7 @@ extends Node
 @export var waypoints: PackedVector2Array
 @export var linha_offset: float = 0.0
 @export var velocidade_alvo: float = 1150.0
-@export var velocidade_curva: float = 800.0
+@export var velocidade_curva: float = 450.0
 @export var passos_olhar: int = 5
 @export var ganho_direcao: float = 2.2
 @export var distancia_ultrapassagem: float = 280.0
@@ -50,7 +50,7 @@ func _indice_mais_proximo() -> int:
 
 func _curvatura_a_frente() -> float:
 	var maior := 0.0
-	for i in 20:
+	for i in 30:
 		maior = maxf(maior, _curvatura[(indice + i) % _curvatura.size()])
 	return maior
 
