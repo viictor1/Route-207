@@ -98,10 +98,7 @@ func _terminar_corrida():
 
 
 func atualizar_label_volta():
-	if GameState.modo_corrida:
-		label_volta.text = "V: %d / %d" % [voltas, total_voltas]
-	else:
-		label_volta.text = "V: %d" % voltas
+	label_volta.text = "V: %d / %d" % [voltas, total_voltas]
 
 
 func formatar(tempo: float) -> String:
