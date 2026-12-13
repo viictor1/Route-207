@@ -115,7 +115,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxTexture_vjb58")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_mhnvy")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4ytvr")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_v86rl")
+theme_override_styles/focus = SubResource("StyleBoxTexture_4ytvr")
 text = "Time Attack"
 
 [node name="RaceButton" type="Button" parent="Center/MenuBox" unique_id=1553726083]
@@ -126,6 +126,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxTexture_vjb58")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_mhnvy")
 theme_override_styles/hover = SubResource("StyleBoxTexture_mhnvy")
+theme_override_styles/focus = SubResource("StyleBoxTexture_mhnvy")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_disabled")
 text = "Corrida"
 
@@ -137,7 +138,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxTexture_vjb58")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_mhnvy")
 theme_override_styles/hover = SubResource("StyleBoxTexture_mhnvy")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_mhnvy")
+theme_override_styles/focus = SubResource("StyleBoxTexture_mhnvy")
 text = "Créditos"
 
 [node name="QuitButton" type="Button" parent="Center/MenuBox" unique_id=1238912042]
@@ -148,7 +149,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxTexture_vjb58")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_mhnvy")
 theme_override_styles/hover = SubResource("StyleBoxTexture_mhnvy")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_mhnvy")
+theme_override_styles/focus = SubResource("StyleBoxTexture_mhnvy")
 text = "Sair"
 
 [node name="CreditsOverlay" type="ColorRect" parent="." unique_id=135163419]
@@ -210,7 +211,7 @@ theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxTexture_vjb58")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_mhnvy")
 theme_override_styles/hover = SubResource("StyleBoxTexture_mhnvy")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_mhnvy")
+theme_override_styles/focus = SubResource("StyleBoxTexture_mhnvy")
 text = "Fechar"
 
 [node name="UtfprLogo" type="Sprite2D" parent="." unique_id=218857785]
