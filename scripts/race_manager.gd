@@ -95,24 +95,40 @@ func _cores_dos_rivais() -> Array[int]:
 func _process(_delta: float) -> void:
 	if not GameState.modo_corrida or _hud_posicao == null or waypoints.size() < 2:
 		return
-	var pista := get_parent()
-	var jogador := pista.get_node_or_null("Car") as Car
+	var carros := carros_por_progresso()
+	if carros.is_empty():
+		return
+	var jogador := get_parent().get_node_or_null("Car") as Car
+	var posicao := carros.find(jogador) + 1
+	if posicao > 0:
+		_hud_posicao.text = "P: %d / %d" % [posicao, carros.size()]
+
+
+func carros_por_progresso() -> Array[Car]:
+	var jogador := get_parent().get_node_or_null("Car") as Car
 	var carros: Array[Car] = []
 	if jogador != null:
 		carros.append(jogador)
 	for rival in _rivais:
 		if is_instance_valid(rival):
 			carros.append(rival)
-	if carros.is_empty():
-		return
+	if carros.size() < 2:
+		return carros
 
 	var progressos := {}
 	for carro in carros:
 		progressos[carro] = _progresso(carro)
 	carros.sort_custom(func(a, b): return progressos[a] > progressos[b])
-	var posicao := carros.find(jogador) + 1
-	if posicao > 0:
-		_hud_posicao.text = "P: %d / %d" % [posicao, carros.size()]
+	return carros
+
+
+func posicao_do_jogador() -> int:
+	var jogador := get_parent().get_node_or_null("Car") as Car
+	return carros_por_progresso().find(jogador) + 1
+
+
+func total_de_carros() -> int:
+	return carros_por_progresso().size()
 
 
 func _progresso(carro: Car) -> float:

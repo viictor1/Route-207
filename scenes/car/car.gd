@@ -81,6 +81,18 @@ func _ready():
 			wav.loop_end = int(wav.get_length() * wav.mix_rate)
 
 
+func encerrar_corrida() -> void:
+	pode_andar = false
+	velocity = Vector2.ZERO
+	if modelo != null:
+		modelo.velocidade = Vector2.ZERO
+	som_motor.stop()
+	for som in [som_grama, som_brita, som_derrapagem, som_agua]:
+		som.stop()
+	particulas_terreno.emitting = false
+	splash_particulas.emitting = false
+
+
 func aplica_oleo(duracao: float = 1.3):
 	if caindo_no_rio:
 		return
