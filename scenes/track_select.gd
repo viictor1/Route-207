@@ -43,11 +43,13 @@ func _on_track_2_pressed() -> void:
 
 func _on_track_3_pressed() -> void:
 	if ResourceLoader.exists(TRACK_3_SCENE):
-		get_tree().change_scene_to_file(TRACK_3_SCENE)
+		GameState.cena_pista = TRACK_3_SCENE
+		get_tree().change_scene_to_file(COLOR_SELECT_SCENE)
 
 func _on_track_4_pressed() -> void:
 	if ResourceLoader.exists(TRACK_4_SCENE):
-		get_tree().change_scene_to_file(TRACK_4_SCENE)
+		GameState.cena_pista = TRACK_4_SCENE
+		get_tree().change_scene_to_file(COLOR_SELECT_SCENE)
 
 func _on_track_5_pressed() -> void:
 	GameState.cena_pista = TRACK_5_SCENE
